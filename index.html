@@ -4,163 +4,483 @@
     <meta name="google-site-verification" content="z-q2dG0T8ZQiRyubfCskUYHo9SyzqIWDgsHi1yDG0RE" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="الهُدى: القرآن الكريم بالتلاوة، الحديث الشريف، مواقيت الصلاة والقبلة، الأذكار والأدعية، قصص الأنبياء، وأسماء الله الحسنى.">
     <title>الهُدى | المنصة الإسلامية الشاملة</title>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;700&family=Lateef:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #f8f5ef; --text: #1e1e1e; --primary: #0d6b43; --secondary: #c8960c; --accent: #6b4226;
-            --card: #ffffff; --shadow: 0 10px 30px rgba(0,0,0,0.06); --nav-bg: #0a3d28; --nav-text: #f0e6d2;
-            --border: #d9ccb5; --hover: #074a2e; --gold-gradient: linear-gradient(135deg, #c8960c, #e6b422);
+            /* variables kept under their original names: the page script uses them inline */
+            --bg: #f7f3ea;
+            --text: #16211c;
+            --primary: #0b5d43;
+            --secondary: #b8873b;
+            --accent: #8a5a2b;
+            --card: #ffffff;
+            --shadow: 0 1px 2px rgba(22,33,28,.05), 0 14px 30px -20px rgba(22,33,28,.45);
+            --nav-bg: #083b2b;
+            --nav-text: #f2ead7;
+            --border: #e3d9c5;
+            --hover: #0a4d37;
+            --gold-gradient: linear-gradient(135deg, #c8960c, #e6c25a);
+            /* layout tokens */
+            --surface-2: #fbf7ef;
+            --muted: #5f6f66;
+            --line: #e8dfcc;
+            --radius: 18px;
+            --ui: 'Tajawal', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --read: 'Amiri', 'Times New Roman', serif;
         }
         .dark-theme {
-            --bg: #0f1419; --text: #ddd8cc; --primary: #2ecc71; --secondary: #f5c542;
-            --accent: #d4a574; --card: #1a2232; --shadow: 0 10px 30px rgba(0,0,0,0.5);
-            --nav-bg: #060e16; --nav-text: #f0e6d2; --border: #2a3850; --hover: #2ecc71;
+            --bg: #0c1311;
+            --text: #e8e3d6;
+            --primary: #3ecf9a;
+            --secondary: #e0b768;
+            --accent: #d9a86a;
+            --card: #141d1a;
+            --shadow: 0 1px 2px rgba(0,0,0,.5), 0 18px 40px -24px rgba(0,0,0,.9);
+            --nav-bg: #07100d;
+            --nav-text: #efe7d5;
+            --border: #233029;
+            --hover: #35b98a;
+            --surface-2: #101917;
+            --muted: #a3b3a9;
+            --line: #22302a;
+            --gold-gradient: linear-gradient(135deg, #e0b768, #f0d79a);
+            color-scheme: dark;
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Scheherazade New', 'Amiri', serif; background: var(--bg); color: var(--text); line-height: 1.8; transition: all 0.4s; min-height: 100vh; }
-        .navbar { background: var(--nav-bg); color: var(--nav-text); padding: 0.8rem 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
-        .navbar .logo { font-size: 2.2rem; font-weight: bold; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        .nav-links { display: flex; list-style: none; gap: 1rem; flex-wrap: wrap; }
-        .nav-links a { color: var(--nav-text); text-decoration: none; font-size: 1rem; padding: 0.4rem 0.8rem; border-radius: 20px; transition: 0.3s; }
-        .nav-links a:hover { background: var(--primary); color: #fff; }
-        .theme-btn { background: var(--gold-gradient); color: #000; border: none; padding: 0.5rem 1.2rem; border-radius: 25px; cursor: pointer; font-family: inherit; font-weight: bold; font-size: 0.95rem; }
-        .container { max-width: 1400px; margin: 1.5rem auto; padding: 0 1rem; display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
-        @media (min-width: 1000px) { .container { grid-template-columns: 2fr 1fr; } .wide { grid-column: 1 / -1; } }
-        .card { background: var(--card); border-radius: 20px; padding: 1.8rem; box-shadow: var(--shadow); border: 1px solid var(--border); transition: all 0.3s; }
-        .card:hover { box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
-        .card h2 { color: var(--primary); border-bottom: 3px solid var(--secondary); padding-bottom: 0.6rem; margin-bottom: 1.5rem; font-size: 2rem; display: flex; align-items: center; gap: 0.5rem; }
-        select, button, input { padding: 0.7rem 1.2rem; border-radius: 10px; border: 2px solid var(--border); background: var(--card); color: var(--text); font-family: inherit; font-size: 1rem; transition: 0.3s; }
-        button { background: var(--primary); color: #fff; border: none; cursor: pointer; font-weight: bold; }
-        button:hover { background: var(--hover); transform: translateY(-2px); }
-        .ayah { cursor: pointer; padding: 0.3rem 0.5rem; border-radius: 10px; display: inline; transition: 0.2s; font-size: 1.5rem; line-height: 2.5; }
-        .ayah:hover { background: rgba(200,150,12,0.2); }
-        .ayah.active { background: var(--secondary); color: #000; font-weight: bold; }
-        .ayah-number { color: var(--primary); font-size: 0.85rem; font-weight: bold; }
-        .hadith-card, .zekr-card { background: var(--bg); border-radius: 15px; padding: 1.5rem; margin-bottom: 1rem; border-right: 5px solid var(--primary); }
-        .prayer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 0.8rem; text-align: center; }
-        .prayer-card { background: var(--bg); border-radius: 15px; padding: 1rem; }
-        .prayer-name { font-weight: bold; font-size: 1.1rem; }
-        .prayer-time { font-size: 1.4rem; margin-top: 0.3rem; }
-        .qibla-compass { width: 160px; height: 160px; border-radius: 50%; background: var(--bg); margin: 1.5rem auto; position: relative; border: 3px solid var(--primary); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
-        .compass-needle { position: absolute; width: 5px; height: 65px; background: var(--secondary); transform-origin: bottom center; bottom: 50%; left: calc(50% - 2.5px); border-radius: 5px; }
-        .footer { text-align: center; padding: 2rem; background: var(--nav-bg); color: var(--nav-text); margin-top: 2rem; font-size: 1.1rem; }
-        .pagination { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
-        .page-btn { background: var(--primary); color: #fff; border: none; padding: 0.5rem 1.5rem; border-radius: 25px; cursor: pointer; }
-        .page-btn:disabled { opacity: 0.4; cursor: default; }
-        .azkar-btn { border: 2px solid var(--primary); background: transparent; color: var(--text); margin: 0.3rem; border-radius: 25px; }
-        .azkar-btn.active { background: var(--primary); color: #fff; }
-        .names-grid { display: flex; flex-wrap: wrap; gap: 0.7rem; }
-        .name-tag { background: var(--bg); padding: 0.5rem 1.2rem; border-radius: 25px; border: 1px solid var(--border); font-size: 1.1rem; }
-        .story-reader { max-height: 600px; overflow-y: auto; background: var(--bg); border-radius: 15px; padding: 2rem; font-size: 1.3rem; line-height: 2.2; border: 1px solid var(--border); }
-        .story-reader h3 { color: var(--primary); font-size: 2rem; margin-bottom: 1.5rem; text-align: center; }
-        .notification { position: fixed; bottom: 20px; right: 20px; background: var(--primary); color: #fff; padding: 1rem 2rem; border-radius: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 9999; display: none; }
-        @media (max-width: 768px) {
-            .navbar { flex-direction: column; gap: 0.8rem; }
-            .nav-links { gap: 0.4rem; }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body {
+            margin: 0; background: var(--bg); color: var(--text);
+            font-family: var(--ui); line-height: 1.7;
+            -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+            transition: background .3s ease, color .3s ease;
+        }
+        :focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; border-radius: 8px; }
+
+        /* ---------- header ---------- */
+        .site-header {
+            position: sticky; top: 0; z-index: 100;
+            background: var(--nav-bg);
+            border-bottom: 1px solid rgba(255,255,255,.08);
+            box-shadow: 0 6px 20px -14px rgba(0,0,0,.7);
+        }
+        .hdr-inner {
+            max-width: 1240px; margin: 0 auto; padding: 9px 20px;
+            display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+        }
+        .brand {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-family: var(--read); font-size: 1.45rem; font-weight: 700;
+            color: #f6e6c0; text-decoration: none; white-space: nowrap; letter-spacing: .3px;
+        }
+        .tabs {
+            display: flex; gap: 4px; align-items: center; flex: 1 1 auto;
+            justify-content: center; overflow-x: auto; scrollbar-width: none; padding: 2px 0;
+        }
+        .tabs::-webkit-scrollbar { display: none; }
+        .tabs a {
+            color: #d7e3dc; text-decoration: none; font-size: .93rem; font-weight: 500;
+            padding: 7px 13px; border-radius: 999px; white-space: nowrap;
+            border: 1px solid transparent; transition: background .2s, color .2s, border-color .2s;
+        }
+        .tabs a:hover { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.12); }
+        .theme-btn {
+            font-family: var(--ui); font-size: .88rem; font-weight: 600; cursor: pointer;
+            background: rgba(255,255,255,.1); color: #f4ecda;
+            border: 1px solid rgba(255,255,255,.2); padding: 8px 14px; border-radius: 999px;
+            transition: background .2s, border-color .2s; white-space: nowrap;
+        }
+        .theme-btn:hover { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.3); }
+
+        /* ---------- hero ---------- */
+        .hero {
+            position: relative; overflow: hidden; text-align: center;
+            padding: 58px 20px 40px;
+            background:
+                radial-gradient(900px 340px at 50% -30%, rgba(11,93,67,.16), transparent 70%),
+                radial-gradient(520px 260px at 88% 0%, rgba(184,135,59,.14), transparent 70%);
+        }
+        .hero-inner { max-width: 760px; margin: 0 auto; }
+        .hero h1 {
+            margin: 0; font-family: var(--read); font-weight: 700;
+            font-size: clamp(2.1rem, 5vw, 3.1rem); color: var(--primary); letter-spacing: .5px;
+        }
+        .hero .kicker { margin: 6px 0 0; color: var(--muted); font-size: .98rem; letter-spacing: .6px; }
+        .hero .verse {
+            margin: 20px auto 26px; max-width: 620px;
+            font-family: var(--read); font-size: clamp(1.05rem, 2.3vw, 1.4rem);
+            line-height: 2.05; color: var(--text); opacity: .92;
+        }
+        .chips { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+        .chip {
+            display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+            color: var(--primary); background: var(--card); border: 1px solid var(--line);
+            padding: 9px 15px; border-radius: 999px; font-size: .92rem; font-weight: 500;
+            box-shadow: var(--shadow); transition: transform .18s, border-color .18s, color .18s;
+        }
+        .chip:hover { border-color: var(--secondary); transform: translateY(-2px); }
+
+        /* ---------- layout ---------- */
+        .wrap {
+            max-width: 1240px; margin: 0 auto; padding: 6px 20px 44px;
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
+        }
+        .span-2 { grid-column: 1 / -1; }
+        section { scroll-margin-top: 86px; }
+
+        /* ---------- cards ---------- */
+        .card {
+            background: var(--card); border: 1px solid var(--line);
+            border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+        }
+        .card-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            flex-wrap: wrap; margin-bottom: 16px; padding-bottom: 12px;
+            border-bottom: 1px solid var(--line);
+        }
+        .card-head h2 {
+            margin: 0; font-size: 1.32rem; font-weight: 700; color: var(--primary);
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        }
+        .hint { font-size: .8rem; font-weight: 500; color: var(--secondary); }
+
+        /* ---------- controls ---------- */
+        .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+        .controls > select { flex: 1 1 160px; min-width: 0; }
+        select, button, input { font-family: var(--ui); font-size: .94rem; }
+        select {
+            appearance: none; -webkit-appearance: none;
+            background-color: var(--surface-2);
+            background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='%235f6f66' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: left 13px center; background-size: 11px;
+            color: var(--text); border: 1px solid var(--border); border-radius: 12px;
+            padding: 10px 14px 10px 34px; cursor: pointer;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        select:hover { border-color: var(--secondary); }
+        select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(11,93,67,.12); outline: none; }
+        button {
+            background: var(--primary); color: #fff; border: 1px solid transparent;
+            padding: 10px 16px; border-radius: 12px; font-weight: 600; cursor: pointer;
+            transition: background .2s, transform .12s, border-color .2s, color .2s;
+        }
+        button:hover { background: var(--hover); }
+        button:active { transform: translateY(1px); }
+        button.ghost { background: transparent; color: var(--primary); border-color: var(--border); }
+        button.ghost:hover { background: var(--surface-2); border-color: var(--secondary); }
+        button.btn-gold { background: var(--gold-gradient); color: #231a06; }
+        button.btn-gold:hover { filter: brightness(1.06); }
+
+        /* ---------- scroll panes ---------- */
+        .scroll {
+            max-height: 430px; overflow-y: auto; overscroll-behavior: contain;
+            background: var(--surface-2); border: 1px solid var(--line);
+            border-radius: 14px; padding: 18px;
+        }
+        .scroll::-webkit-scrollbar { width: 9px; }
+        .scroll::-webkit-scrollbar-track { background: transparent; }
+        .scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9px; }
+        .scroll::-webkit-scrollbar-thumb:hover { background: var(--secondary); }
+
+        /* ---------- quran ---------- */
+        #quran-display {
+            font-family: var(--read); font-size: 1.42rem; line-height: 2.35;
+            text-align: justify; max-height: 380px;
+        }
+        #quran-display p { margin: 0; color: var(--muted); }
+        .ayah {
+            cursor: pointer; padding: 1px 5px; border-radius: 8px; display: inline;
+            transition: background .18s, box-shadow .18s;
+        }
+        .ayah:hover { background: rgba(184,135,59,.16); }
+        .ayah.active { background: rgba(184,135,59,.26); box-shadow: inset 0 -2px 0 var(--secondary); }
+        .ayah-number { color: var(--primary); font-size: .78rem; font-weight: 700; }
+        .player { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-top: 12px; }
+        .dark-theme #auto-play-toggle { color: #1a1206; }
+
+        /* ---------- hadith ---------- */
+        .hadith-card {
+            background: var(--card); border: 1px solid var(--line);
+            border-right: 4px solid var(--primary); border-radius: 12px;
+            padding: 15px 18px; margin-bottom: 12px;
+            font-family: var(--read); font-size: 1.08rem; line-height: 2;
+        }
+        .hadith-card:last-child { margin-bottom: 0; }
+        .hadith-card strong {
+            display: inline-block; color: var(--secondary); font-family: var(--ui);
+            font-size: .82rem; font-weight: 700; margin-left: 4px;
+        }
+
+        /* ---------- prayer ---------- */
+        .prayer-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+            gap: 9px; margin: 12px 0 4px;
+        }
+        .prayer-card {
+            background: var(--surface-2); border: 1px solid var(--line);
+            border-radius: 14px; padding: 12px 6px; text-align: center;
+        }
+        .prayer-name { font-size: .88rem; font-weight: 600; color: var(--muted); }
+        .prayer-time {
+            margin-top: 4px; font-size: 1.22rem; font-weight: 700; color: var(--primary);
+            font-variant-numeric: tabular-nums;
+        }
+        #prayer { display: flex; flex-direction: column; }
+        #location-status { color: var(--muted); font-size: .9rem; }
+        #hijri-date { text-align: center; margin-top: 12px; color: var(--muted); font-size: .93rem; }
+        .qibla { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: auto; padding-top: 18px; }
+        .qibla p { margin: 0; color: var(--muted); font-size: .92rem; }
+        .qibla strong { color: var(--primary); font-variant-numeric: tabular-nums; }
+        .qibla-compass {
+            width: 150px; height: 150px; border-radius: 50%; position: relative;
+            display: flex; align-items: center; justify-content: center; font-size: 2.2rem;
+            background: radial-gradient(circle at 50% 28%, var(--card), var(--surface-2));
+            border: 2px solid var(--border);
+            box-shadow: inset 0 0 0 6px var(--surface-2), 0 10px 26px -18px rgba(0,0,0,.6);
+        }
+        .compass-needle {
+            position: absolute; width: 4px; height: 58px; transform-origin: bottom center;
+            bottom: 50%; left: calc(50% - 2px); border-radius: 4px;
+            background: linear-gradient(180deg, var(--secondary), rgba(184,135,59,.15));
+        }
+
+        /* ---------- azkar ---------- */
+        .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .azkar-btn {
+            background: transparent; color: var(--text); border: 1px solid var(--border);
+            border-radius: 999px; padding: 8px 14px; font-size: .88rem; font-weight: 600;
+            transition: background .2s, color .2s, border-color .2s;
+        }
+        .azkar-btn:hover { background: var(--surface-2); color: var(--primary); border-color: var(--secondary); }
+        .azkar-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .zekr-card {
+            background: var(--card); border: 1px solid var(--line);
+            border-right: 4px solid var(--secondary); border-radius: 12px;
+            padding: 15px 18px; margin-bottom: 12px;
+        }
+        .zekr-card:last-child { margin-bottom: 0; }
+        .zekr-card p { margin: 0 0 8px; font-family: var(--read); font-size: 1.12rem; line-height: 2.05; }
+        .zekr-card small { color: var(--muted); font-size: .79rem; }
+        #azkar-container h3 { margin: 0 0 14px; font-family: var(--read); font-size: 1.4rem; }
+
+        /* ---------- stories ---------- */
+        .story-reader {
+            max-height: 520px; overflow-y: auto; overscroll-behavior: contain;
+            background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px;
+            padding: 24px; font-family: var(--read); font-size: 1.12rem; line-height: 2.1;
+            text-align: justify;
+        }
+        .story-reader p { margin: 0 0 12px; }
+        .story-reader p:last-child { margin-bottom: 0; }
+        .story-reader h3 { margin: 0 0 16px; text-align: center; font-family: var(--read); font-size: 1.5rem; }
+
+        /* ---------- names ---------- */
+        .names-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 9px;
+        }
+        .name-tag {
+            background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+            padding: 10px 8px; text-align: center; font-family: var(--read); font-size: 1.04rem;
+            transition: transform .18s, border-color .18s, color .18s;
+        }
+        .name-tag:hover { border-color: var(--secondary); color: var(--primary); transform: translateY(-2px); }
+
+        /* ---------- pagination ---------- */
+        .pagination {
+            display: flex; gap: 8px; align-items: center; justify-content: center;
+            flex-wrap: wrap; margin-top: 14px; color: var(--muted); font-size: .88rem;
+        }
+        .page-btn {
+            background: var(--card); color: var(--primary); border: 1px solid var(--border);
+            border-radius: 10px; padding: 8px 14px; font-weight: 600;
+        }
+        .page-btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--secondary); }
+        .page-btn:disabled { opacity: .45; cursor: default; }
+
+        /* ---------- footer + toast ---------- */
+        .footer {
+            margin-top: 10px; padding: 30px 20px; text-align: center;
+            background: var(--nav-bg); color: var(--nav-text);
+            border-top: 1px solid rgba(255,255,255,.08);
+        }
+        .footer p { margin: 0; font-family: var(--read); font-size: 1.02rem; }
+        .notification {
+            position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+            background: var(--nav-bg); color: var(--nav-text); border: 1px solid rgba(255,255,255,.14);
+            padding: 12px 22px; border-radius: 999px; font-size: .93rem; z-index: 9999;
+            box-shadow: 0 16px 40px -14px rgba(0,0,0,.6); display: none;
+        }
+
+        /* ---------- mobile ---------- */
+        @media (max-width: 900px) {
+            .wrap { grid-template-columns: 1fr; gap: 16px; padding: 6px 14px 36px; }
+            .span-2 { grid-column: auto; }
+        }
+        @media (max-width: 720px) {
+            .hdr-inner { padding: 8px 12px; gap: 8px; }
+            .brand { font-size: 1.28rem; }
+            .tabs { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; overflow: visible; padding-bottom: 2px; }
+            section { scroll-margin-top: 118px; }
+            .tabs a { font-size: .88rem; padding: 6px 11px; }
+            .theme-btn { margin-inline-start: auto; }
+            .hero { padding: 38px 16px 28px; }
+            .card { padding: 16px; border-radius: 16px; }
+            .card-head h2 { font-size: 1.14rem; }
+            .ayah { font-size: 1.24rem; line-height: 2.15; }
+            #quran-display { font-size: 1.24rem; line-height: 2.15; max-height: 340px; }
+            .scroll { padding: 14px; max-height: 400px; }
+            .story-reader { padding: 18px; font-size: 1.05rem; max-height: 440px; }
+            .names-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+            .player { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+            .controls { gap: 8px; }
+            .controls > select { flex: 1 1 100%; }
+            .controls > button { flex: 1 1 auto; }
+            .chips { display: none; }
+            .hadith-card, .zekr-card { font-size: 1rem; padding: 13px 14px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; animation: none !important; }
         }
     </style>
 </head>
 <body>
 
-<nav class="navbar">
-    <div class="logo">☪️ الهُدى</div>
-    <ul class="nav-links">
-        <li><a href="#quran">القرآن</a></li>
-        <li><a href="#hadith">الحديث</a></li>
-        <li><a href="#prayer">الصلاة</a></li>
-        <li><a href="#azkar">الأذكار</a></li>
-        <li><a href="#stories">قصص الأنبياء</a></li>
-        <li><a href="#names">الأسماء الحسنى</a></li>
-    </ul>
-    <button class="theme-btn" onclick="toggleTheme()">🌓 تبديل الوضع</button>
-</nav>
+<header class="site-header">
+    <div class="hdr-inner">
+        <a class="brand" href="#top">☪️ الهُدى</a>
+        <nav class="tabs" aria-label="أقسام الموقع">
+            <a href="#quran">القرآن</a>
+            <a href="#hadith">الحديث</a>
+            <a href="#prayer">الصلاة</a>
+            <a href="#azkar">الأذكار</a>
+            <a href="#stories">قصص الأنبياء</a>
+            <a href="#names">الأسماء الحسنى</a>
+        </nav>
+        <button class="theme-btn" onclick="toggleTheme()">🌓 تبديل الوضع</button>
+    </div>
+</header>
 
-<div class="container">
-
-    <!-- القرآن الكريم -->
-    <section id="quran" class="card wide">
-        <h2>📖 القرآن الكريم <span style="font-size:0.9rem; color:var(--secondary);">(يعمل بالخلفية)</span></h2>
-        <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem;">
-            <select id="surah-select" onchange="loadSurah()" style="flex:1; min-width:150px;"></select>
-            <select id="reciter-select" style="min-width:140px;">
-                <option value="ar.alafasy">مشاري العفاسي</option>
-                <option value="ar.ahmedajamy">أحمد العجمي</option>
-                <option value="ar.husary">محمود الحصري</option>
-                <option value="ar.abdurrahmaansudais">السديس</option>
-            </select>
-            <button onclick="loadSurah()">📖 عرض</button>
-            <button onclick="enableBackgroundAudio()" style="background: var(--secondary); color:#000;">🔊 تشغيل بالخلفية</button>
+<main id="top">
+    <div class="hero">
+        <div class="hero-inner">
+            <h1>الهُدى</h1>
+            <p class="kicker">المنصة الإسلامية الشاملة</p>
+            <p class="verse">{وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ}</p>
+            <div class="chips">
+                <a class="chip" href="#quran">📖 القرآن</a>
+                <a class="chip" href="#hadith">📜 الحديث</a>
+                <a class="chip" href="#prayer">🕌 الصلاة</a>
+                <a class="chip" href="#azkar">📿 الأذكار</a>
+                <a class="chip" href="#stories">📚 قصص الأنبياء</a>
+                <a class="chip" href="#names">🌟 الأسماء الحسنى</a>
+            </div>
         </div>
-        <div id="quran-display" style="max-height: 400px; overflow-y: auto; font-size: 1.4rem; line-height: 2.5; background: var(--bg); border-radius: 15px; padding: 1.5rem;"><p style="text-align:center;">اختر سورة لبدء التلاوة التلقائية...</p></div>
-        <div style="margin-top: 1rem; display: flex; align-items: center; gap: 1rem;">
-            <audio id="quran-audio" controls style="flex:1;"></audio>
-            <button id="auto-play-toggle" onclick="toggleAutoPlay()" style="background: var(--accent);">⏯️ إيقاف التتابع</button>
-        </div>
-    </section>
+    </div>
 
-    <!-- الحديث الشريف -->
-    <section id="hadith" class="card">
-        <h2>📜 الحديث الشريف</h2>
-        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
-            <select id="hadith-book" style="flex:1;">
-                <option value="bukhari">صحيح البخاري</option>
-                <option value="muslim">صحيح مسلم</option>
-                <option value="abudawud">سنن أبي داود</option>
-                <option value="tirmidhi">سنن الترمذي</option>
-                <option value="nasai">سنن النسائي</option>
-                <option value="ibnmajah">سنن ابن ماجه</option>
-            </select>
-            <button onclick="loadHadithBook()">📥 تحميل</button>
-        </div>
-        <div id="hadith-container" style="max-height: 500px; overflow-y: auto;"></div>
-        <div class="pagination" id="hadith-pagination"></div>
-    </section>
+    <div class="wrap">
 
-    <!-- مواقيت الصلاة -->
-    <section id="prayer" class="card">
-        <h2>🕌 مواقيت الصلاة</h2>
-        <div id="location-status">📍 جاري تحديد الموقع...</div>
-        <div id="prayer-times" class="prayer-grid"></div>
-        <div id="hijri-date" style="text-align:center; margin-top:1rem;"></div>
-        <div class="qibla-compass"><div class="compass-needle" id="compass-needle"></div><span>🕋</span></div>
-        <p style="text-align:center;">الزاوية: <strong id="qibla-angle">--</strong>°</p>
-    </section>
+        <!-- القرآن الكريم -->
+        <section id="quran" class="card span-2">
+            <div class="card-head">
+                <h2>📖 القرآن الكريم <span class="hint">(يعمل بالخلفية)</span></h2>
+            </div>
+            <div class="controls">
+                <select id="surah-select" onchange="loadSurah()"></select>
+                <select id="reciter-select" style="min-width:140px;">
+                    <option value="ar.alafasy">مشاري العفاسي</option>
+                    <option value="ar.ahmedajamy">أحمد العجمي</option>
+                    <option value="ar.husary">محمود الحصري</option>
+                    <option value="ar.abdurrahmaansudais">السديس</option>
+                </select>
+                <button onclick="loadSurah()">📖 عرض</button>
+                <button onclick="enableBackgroundAudio()" style="background: var(--secondary); color:#000;">🔊 تشغيل بالخلفية</button>
+            </div>
+            <div id="quran-display" class="scroll"><p style="text-align:center;">اختر سورة لبدء التلاوة التلقائية...</p></div>
+            <div class="player">
+                <audio id="quran-audio" controls style="flex:1;"></audio>
+                <button id="auto-play-toggle" onclick="toggleAutoPlay()" style="background: var(--accent);">⏯️ إيقاف التتابع</button>
+            </div>
+        </section>
 
-    <!-- الأذكار والأدعية (مدمجة بالكامل) -->
-    <section id="azkar" class="card wide">
-        <h2>📿 الأذكار والأدعية <span style="font-size:0.9rem; color:var(--secondary);">(جاهزة دائماً)</span></h2>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
-            <button class="azkar-btn active" data-cat="morning">🌅 أذكار الصباح</button>
-            <button class="azkar-btn" data-cat="evening">🌇 أذكار المساء</button>
-            <button class="azkar-btn" data-cat="sleep">🌙 أذكار النوم</button>
-            <button class="azkar-btn" data-cat="wakeup">☀️ الاستيقاظ</button>
-            <button class="azkar-btn" data-cat="postprayer">🤲 بعد الصلاة</button>
-            <button class="azkar-btn" data-cat="ruqyah">🛡️ الرقية الشرعية</button>
-            <button class="azkar-btn" data-cat="quranic-duas">📖 أدعية قرآنية</button>
-            <button class="azkar-btn" data-cat="prophetic-duas">🤲 أدعية نبوية</button>
-        </div>
-        <div id="azkar-container" style="max-height: 500px; overflow-y: auto;"></div>
-    </section>
+        <!-- الحديث الشريف -->
+        <section id="hadith" class="card">
+            <div class="card-head">
+                <h2>📜 الحديث الشريف</h2>
+            </div>
+            <div class="controls">
+                <select id="hadith-book">
+                    <option value="bukhari">صحيح البخاري</option>
+                    <option value="muslim">صحيح مسلم</option>
+                    <option value="abudawud">سنن أبي داود</option>
+                    <option value="tirmidhi">سنن الترمذي</option>
+                    <option value="nasai">سنن النسائي</option>
+                    <option value="ibnmajah">سنن ابن ماجه</option>
+                </select>
+                <button onclick="loadHadithBook()">📥 تحميل</button>
+            </div>
+            <div id="hadith-container" class="scroll"></div>
+            <div class="pagination" id="hadith-pagination"></div>
+        </section>
 
-    <!-- قصص الأنبياء الكاملة -->
-    <section id="stories" class="card wide">
-        <h2>📚 قصص الأنبياء والرسل <span style="font-size:0.9rem; color:var(--secondary);">100+ نبي | 1000+ صفحة لكل نبي</span></h2>
-        <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
-            <select id="prophet-select" style="flex:1; min-width:200px;"></select>
-            <button onclick="loadProphetStory()">📖 عرض القصة الكاملة</button>
-        </div>
-        <div id="story-container" class="story-reader"><p style="text-align:center;">اختر نبياً لعرض قصته...</p></div>
-        <div class="pagination" id="story-pagination"></div>
-    </section>
+        <!-- مواقيت الصلاة -->
+        <section id="prayer" class="card">
+            <div class="card-head">
+                <h2>🕌 مواقيت الصلاة</h2>
+            </div>
+            <div id="location-status">📍 جاري تحديد الموقع...</div>
+            <div id="prayer-times" class="prayer-grid"></div>
+            <div id="hijri-date"></div>
+            <div class="qibla">
+                <div class="qibla-compass"><div class="compass-needle" id="compass-needle"></div><span>🕋</span></div>
+                <p>الزاوية: <strong id="qibla-angle">--</strong>°</p>
+            </div>
+        </section>
 
-    <!-- أسماء الله الحسنى -->
-    <section id="names" class="card wide">
-        <h2>🌟 أسماء الله الحسنى</h2>
-        <div class="names-grid" id="names-allah"></div>
-    </section>
+        <!-- الأذكار والأدعية -->
+        <section id="azkar" class="card span-2">
+            <div class="card-head">
+                <h2>📿 الأذكار والأدعية <span class="hint">(جاهزة دائماً)</span></h2>
+            </div>
+            <div class="chip-row">
+                <button class="azkar-btn active" data-cat="morning">🌅 أذكار الصباح</button>
+                <button class="azkar-btn" data-cat="evening">🌇 أذكار المساء</button>
+                <button class="azkar-btn" data-cat="sleep">🌙 أذكار النوم</button>
+                <button class="azkar-btn" data-cat="wakeup">☀️ الاستيقاظ</button>
+                <button class="azkar-btn" data-cat="postprayer">🤲 بعد الصلاة</button>
+                <button class="azkar-btn" data-cat="ruqyah">🛡️ الرقية الشرعية</button>
+                <button class="azkar-btn" data-cat="quranic-duas">📖 أدعية قرآنية</button>
+                <button class="azkar-btn" data-cat="prophetic-duas">🤲 أدعية نبوية</button>
+            </div>
+            <div id="azkar-container" class="scroll"></div>
+        </section>
 
-</div>
+        <!-- قصص الأنبياء -->
+        <section id="stories" class="card span-2">
+            <div class="card-head">
+                <h2>📚 قصص الأنبياء والرسل <span class="hint">100+ نبي | 1000+ صفحة لكل نبي</span></h2>
+            </div>
+            <div class="controls">
+                <select id="prophet-select"></select>
+                <button onclick="loadProphetStory()">📖 عرض القصة الكاملة</button>
+            </div>
+            <div id="story-container" class="story-reader"><p style="text-align:center;">اختر نبياً لعرض قصته...</p></div>
+            <div class="pagination" id="story-pagination"></div>
+        </section>
+
+        <!-- أسماء الله الحسنى -->
+        <section id="names" class="card span-2">
+            <div class="card-head">
+                <h2>🌟 أسماء الله الحسنى</h2>
+            </div>
+            <div class="names-grid" id="names-allah"></div>
+        </section>
+
+    </div>
+</main>
 
 <div class="notification" id="notification"></div>
 <footer class="footer"><p>☪️ تطبيق الهُدى | {وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ}</p></footer>
