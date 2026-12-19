@@ -7,11 +7,11 @@
    signed-in user can never be shown an old answer. */
 const CACHE = 'huda-shell-v1';
 const SHELL = [
-  "/",
-  "/index.html",
-  "/manifest.webmanifest",
-  "/icon-192.png",
-  "/icon-512.png"
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 const STATIC = /\.(?:css|js|png|jpe?g|svg|webp|ico|woff2?|ttf)$/i;
 
@@ -35,7 +35,7 @@ self.addEventListener('fetch', function (e) {
 
   // accounts, sessions and any data call: straight to the network, never cached
   var accept = req.headers.get('accept') || '';
-  if (url.pathname.indexOf('/api/') === 0 || url.pathname.indexOf('/functions/') === 0 ||
+  if (url.pathname.indexOf('/api/') >= 0 || url.pathname.indexOf('/functions/') >= 0 ||
       accept.indexOf('application/json') >= 0) return;
 
   if (req.mode === 'navigate') {
@@ -47,7 +47,7 @@ self.addEventListener('fetch', function (e) {
       return res;
     }).catch(function () {
       return caches.match(req, { ignoreSearch: true }).then(function (hit) {
-        return hit || caches.match('/') || caches.match('/index.html');
+        return hit || caches.match('./') || caches.match('./index.html');
       });
     }));
     return;
