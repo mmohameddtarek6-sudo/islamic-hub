@@ -5,7 +5,7 @@
    Static files: cache first, refreshed in the background.
    Data and API requests are never cached and never answered from the cache, so a
    signed-in user can never be shown an old answer. */
-const CACHE = 'huda-shell-v1';
+const CACHE = 'huda-shell-v2';
 const SHELL = [
   "./",
   "./index.html",
@@ -13,7 +13,7 @@ const SHELL = [
   "./icon-192.png",
   "./icon-512.png"
 ];
-const STATIC = /\.(?:css|js|png|jpe?g|svg|webp|ico|woff2?|ttf)$/i;
+const STATIC = /\.(?:css|js|txt|png|jpe?g|svg|webp|ico|woff2?|ttf)$/i;
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
