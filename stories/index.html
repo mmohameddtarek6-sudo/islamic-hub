@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قصص الأنبياء | الهُدى</title>
+<meta name="description" content="قصص الأنبياء عليهم السلام مع مواضع ذكرهم في القرآن في موقع الهُدى.">
+<link rel="canonical" href="https://islamic-hub.pages.dev/stories/">
+<meta property="og:title" content="قصص الأنبياء | الهُدى">
+<meta property="og:description" content="قصص الأنبياء عليهم السلام مع مواضع ذكرهم في القرآن في موقع الهُدى.">
+<meta property="og:url" content="https://islamic-hub.pages.dev/stories/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="/icon-192.png">
+<style>
+        :root {
+            /* variables kept under their original names: the page script uses them inline */
+            --bg: #f7f3ea;
+            --text: #16211c;
+            --primary: #0b5d43;
+            --secondary: #b8873b;
+            --accent: #8a5a2b;
+            --card: #ffffff;
+            --shadow: 0 1px 2px rgba(22,33,28,.05), 0 14px 30px -20px rgba(22,33,28,.45);
+            --nav-bg: #083b2b;
+            --nav-text: #f2ead7;
+            --border: #e3d9c5;
+            --hover: #0a4d37;
+            --gold-gradient: linear-gradient(135deg, #c8960c, #e6c25a);
+            /* layout tokens */
+            --surface-2: #fbf7ef;
+            --muted: #5f6f66;
+            --line: #e8dfcc;
+            --radius: 18px;
+            --ui: 'Tajawal', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --read: 'Amiri', 'Times New Roman', serif;
+        }
+        .dark-theme {
+            --bg: #0c1311;
+            --text: #e8e3d6;
+            --primary: #3ecf9a;
+            --secondary: #e0b768;
+            --accent: #d9a86a;
+            --card: #141d1a;
+            --shadow: 0 1px 2px rgba(0,0,0,.5), 0 18px 40px -24px rgba(0,0,0,.9);
+            --nav-bg: #07100d;
+            --nav-text: #efe7d5;
+            --border: #233029;
+            --hover: #35b98a;
+            --surface-2: #101917;
+            --muted: #a3b3a9;
+            --line: #22302a;
+            --gold-gradient: linear-gradient(135deg, #e0b768, #f0d79a);
+            color-scheme: dark;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body {
+            margin: 0; background: var(--bg); color: var(--text);
+            font-family: var(--ui); line-height: 1.7;
+            -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+            transition: background .3s ease, color .3s ease;
+        }
+        :focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; border-radius: 8px; }
+
+        /* ---------- header ---------- */
+        .site-header {
+            position: sticky; top: 0; z-index: 100;
+            background: var(--nav-bg);
+            border-bottom: 1px solid rgba(255,255,255,.08);
+            box-shadow: 0 6px 20px -14px rgba(0,0,0,.7);
+        }
+        .hdr-inner {
+            max-width: 1240px; margin: 0 auto; padding: 9px 20px;
+            display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+        }
+        .brand {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-family: var(--read); font-size: 1.45rem; font-weight: 700;
+            color: #f6e6c0; text-decoration: none; white-space: nowrap; letter-spacing: .3px;
+        }
+        .tabs {
+            display: flex; gap: 4px; align-items: center; flex: 1 1 auto;
+            justify-content: center; overflow-x: auto; scrollbar-width: none; padding: 2px 0;
+        }
+        .tabs::-webkit-scrollbar { display: none; }
+        .tabs a {
+            color: #d7e3dc; text-decoration: none; font-size: .93rem; font-weight: 500;
+            padding: 7px 13px; border-radius: 999px; white-space: nowrap;
+            border: 1px solid transparent; transition: background .2s, color .2s, border-color .2s;
+        }
+        .tabs a:hover { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.12); }
+        .theme-btn {
+            font-family: var(--ui); font-size: .88rem; font-weight: 600; cursor: pointer;
+            background: rgba(255,255,255,.1); color: #f4ecda;
+            border: 1px solid rgba(255,255,255,.2); padding: 8px 14px; border-radius: 999px;
+            transition: background .2s, border-color .2s; white-space: nowrap;
+        }
+        .theme-btn:hover { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.3); }
+
+        /* ---------- hero ---------- */
+        .hero {
+            position: relative; overflow: hidden; text-align: center;
+            padding: 58px 20px 40px;
+            background:
+                radial-gradient(900px 340px at 50% -30%, rgba(11,93,67,.16), transparent 70%),
+                radial-gradient(520px 260px at 88% 0%, rgba(184,135,59,.14), transparent 70%);
+        }
+        .hero-inner { max-width: 760px; margin: 0 auto; }
+        .hero h1 {
+            margin: 0; font-family: var(--read); font-weight: 700;
+            font-size: clamp(2.1rem, 5vw, 3.1rem); color: var(--primary); letter-spacing: .5px;
+        }
+        .hero .kicker { margin: 6px 0 0; color: var(--muted); font-size: .98rem; letter-spacing: .6px; }
+        .hero .verse {
+            margin: 20px auto 26px; max-width: 620px;
+            font-family: var(--read); font-size: clamp(1.05rem, 2.3vw, 1.4rem);
+            line-height: 2.05; color: var(--text); opacity: .92;
+        }
+        .chips { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+        .chip {
+            display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+            color: var(--primary); background: var(--card); border: 1px solid var(--line);
+            padding: 9px 15px; border-radius: 999px; font-size: .92rem; font-weight: 500;
+            box-shadow: var(--shadow); transition: transform .18s, border-color .18s, color .18s;
+        }
+        .chip:hover { border-color: var(--secondary); transform: translateY(-2px); }
+
+        /* ---------- layout ---------- */
+        .wrap {
+            max-width: 1240px; margin: 0 auto; padding: 6px 20px 44px;
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
+        }
+        .span-2 { grid-column: 1 / -1; }
+        section { scroll-margin-top: 86px; }
+
+        /* ---------- cards ---------- */
+        .card {
+            background: var(--card); border: 1px solid var(--line);
+            border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+        }
+        .card-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            flex-wrap: wrap; margin-bottom: 16px; padding-bottom: 12px;
+            border-bottom: 1px solid var(--line);
+        }
+        .card-head h2 {
+            margin: 0; font-size: 1.32rem; font-weight: 700; color: var(--primary);
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        }
+        .hint { font-size: .8rem; font-weight: 500; color: var(--secondary); }
+
+        /* ---------- controls ---------- */
+        .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+        .controls > select { flex: 1 1 160px; min-width: 0; }
+        select, button, input { font-family: var(--ui); font-size: .94rem; }
+        select {
+            appearance: none; -webkit-appearance: none;
+            background-color: var(--surface-2);
+            background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='%235f6f66' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: left 13px center; background-size: 11px;
+            color: var(--text); border: 1px solid var(--border); border-radius: 12px;
+            padding: 10px 14px 10px 34px; cursor: pointer;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        select:hover { border-color: var(--secondary); }
+        select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(11,93,67,.12); outline: none; }
+        button {
+            background: var(--primary); color: #fff; border: 1px solid transparent;
+            padding: 10px 16px; border-radius: 12px; font-weight: 600; cursor: pointer;
+            transition: background .2s, transform .12s, border-color .2s, color .2s;
+        }
+        button:hover { background: var(--hover); }
+        button:active { transform: translateY(1px); }
+        button.ghost { background: transparent; color: var(--primary); border-color: var(--border); }
+        button.ghost:hover { background: var(--surface-2); border-color: var(--secondary); }
+        button.btn-gold { background: var(--gold-gradient); color: #231a06; }
+        button.btn-gold:hover { filter: brightness(1.06); }
+
+        /* ---------- scroll panes ---------- */
+        .scroll {
+            max-height: 430px; overflow-y: auto; overscroll-behavior: contain;
+            background: var(--surface-2); border: 1px solid var(--line);
+            border-radius: 14px; padding: 18px;
+        }
+        .scroll::-webkit-scrollbar { width: 9px; }
+        .scroll::-webkit-scrollbar-track { background: transparent; }
+        .scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9px; }
+        .scroll::-webkit-scrollbar-thumb:hover { background: var(--secondary); }
+
+        /* ---------- quran ---------- */
+        #quran-display {
+            font-family: var(--read); font-size: 1.42rem; line-height: 2.35;
+            text-align: justify; max-height: 380px;
+        }
+        #quran-display p { margin: 0; color: var(--muted); }
+        .basmala {
+            text-align: center; font-family: var(--read); font-size: 1.28rem;
+            color: var(--primary); margin: 2px 0 12px; letter-spacing: .2px;
+        }
+        .quran-status { display: none; margin: 0 0 10px; font-size: .86rem; color: var(--muted); }
+        .quran-source { margin: 12px 0 0; font-size: .78rem; color: var(--muted); line-height: 1.8; }
+        .quran-source a { color: var(--accent); }
+        .ayah {
+            cursor: pointer; padding: 1px 5px; border-radius: 8px; display: inline;
+            transition: background .18s, box-shadow .18s;
+        }
+        .ayah:hover { background: rgba(184,135,59,.16); }
+        .ayah.active { background: rgba(184,135,59,.26); box-shadow: inset 0 -2px 0 var(--secondary); }
+        .ayah-number { color: var(--primary); font-size: .78rem; font-weight: 700; }
+        .player { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-top: 12px; }
+        .dark-theme #auto-play-toggle { color: #1a1206; }
+
+        /* ---------- hadith ---------- */
+        .hadith-card {
+            background: var(--card); border: 1px solid var(--line);
+            border-right: 4px solid var(--primary); border-radius: 12px;
+            padding: 15px 18px; margin-bottom: 12px;
+            font-family: var(--read); font-size: 1.08rem; line-height: 2;
+        }
+        .hadith-card:last-child { margin-bottom: 0; }
+        .hadith-note { margin: 0 0 12px; font-size: .82rem; color: var(--muted); }
+        .hadith-num { font-size: .8rem; color: var(--accent); margin-bottom: 4px; }
+        .hadith-text { font-family: var(--read); font-size: 1.08rem; line-height: 2.05; }
+        .hadith-grades { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+        .grade-chip {
+            font-size: .74rem; background: var(--surface-2); border: 1px solid var(--line);
+            border-radius: 999px; padding: 2px 9px; color: var(--muted);
+        }
+        .prayer-note { margin: 0 0 10px; font-size: .82rem; color: var(--muted); }
+        .place-row { display: flex; align-items: center; gap: 8px; margin: 6px 0 4px; flex-wrap: wrap; }
+        #place-label { font-size: .9rem; color: var(--primary); font-weight: 600; }
+        .mini-btn {
+            font-family: var(--ui); font-size: .78rem; cursor: pointer;
+            background: var(--surface-2); color: var(--primary); border: 1px solid var(--line);
+            border-radius: 999px; padding: 4px 11px;
+        }
+        .mini-btn:hover { border-color: var(--secondary); }
+        .city-picker { margin: 8px 0 12px; }
+        .city-results { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+        .city-result {
+            text-align: start; font-family: var(--ui); cursor: pointer;
+            background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+            padding: 8px 11px; color: var(--text); font-size: .88rem;
+        }
+        .city-result span { display: block; font-size: .74rem; color: var(--muted); margin-top: 2px; }
+        .city-result:hover { border-color: var(--secondary); }
+        .city-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+        .city-chip {
+            font-family: var(--ui); font-size: .8rem; cursor: pointer;
+            background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px;
+            padding: 5px 12px; color: var(--primary);
+        }
+        .city-chip:hover { border-color: var(--secondary); }
+        .qibla-mode { font-size: .78rem; color: var(--muted); text-align: center; max-width: 220px; }
+        .verse-ref { margin: -14px 0 18px; font-size: .78rem; color: var(--muted); letter-spacing: .5px; }
+        .names-note { margin: 14px 0 0; font-size: .8rem; color: var(--muted); line-height: 1.85; }
+        .hadith-card strong {
+            display: inline-block; color: var(--secondary); font-family: var(--ui);
+            font-size: .82rem; font-weight: 700; margin-left: 4px;
+        }
+
+        /* ---------- prayer ---------- */
+        .prayer-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+            gap: 9px; margin: 12px 0 4px;
+        }
+        .prayer-card {
+            background: var(--surface-2); border: 1px solid var(--line);
+            border-radius: 14px; padding: 12px 6px; text-align: center;
+        }
+        .prayer-name { font-size: .88rem; font-weight: 600; color: var(--muted); }
+        .prayer-time {
+            margin-top: 4px; font-size: 1.22rem; font-weight: 700; color: var(--primary);
+            font-variant-numeric: tabular-nums;
+        }
+        #prayer { display: flex; flex-direction: column; }
+        #location-status { color: var(--muted); font-size: .9rem; }
+        #hijri-date { text-align: center; margin-top: 12px; color: var(--muted); font-size: .93rem; }
+        .qibla { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: auto; padding-top: 18px; }
+        .qibla p { margin: 0; color: var(--muted); font-size: .92rem; }
+        .qibla strong { color: var(--primary); font-variant-numeric: tabular-nums; }
+        .qibla-compass {
+            width: 150px; height: 150px; border-radius: 50%; position: relative;
+            display: flex; align-items: center; justify-content: center; font-size: 2.2rem;
+            background: radial-gradient(circle at 50% 28%, var(--card), var(--surface-2));
+            border: 2px solid var(--border);
+            box-shadow: inset 0 0 0 6px var(--surface-2), 0 10px 26px -18px rgba(0,0,0,.6);
+        }
+        .compass-needle {
+            position: absolute; width: 4px; height: 58px; transform-origin: bottom center;
+            bottom: 50%; left: calc(50% - 2px); border-radius: 4px;
+            background: linear-gradient(180deg, var(--secondary), rgba(184,135,59,.15));
+        }
+
+        /* ---------- azkar ---------- */
+        .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .azkar-btn {
+            background: transparent; color: var(--text); border: 1px solid var(--border);
+            border-radius: 999px; padding: 8px 14px; font-size: .88rem; font-weight: 600;
+            transition: background .2s, color .2s, border-color .2s;
+        }
+        .azkar-btn:hover { background: var(--surface-2); color: var(--primary); border-color: var(--secondary); }
+        .azkar-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .zekr-card {
+            background: var(--card); border: 1px solid var(--line);
+            border-right: 4px solid var(--secondary); border-radius: 12px;
+            padding: 15px 18px; margin-bottom: 12px;
+        }
+        .zekr-card:last-child { margin-bottom: 0; }
+        .zekr-card p { margin: 0 0 8px; font-family: var(--read); font-size: 1.12rem; line-height: 2.05; }
+        .zekr-card small { color: var(--muted); font-size: .79rem; }
+        #azkar-container h3 { margin: 0 0 14px; font-family: var(--read); font-size: 1.4rem; }
+
+        /* ---------- stories ---------- */
+        .story-reader {
+            max-height: 520px; overflow-y: auto; overscroll-behavior: contain;
+            background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px;
+            padding: 24px; font-family: var(--read); font-size: 1.12rem; line-height: 2.1;
+            text-align: justify;
+        }
+        .story-reader p { margin: 0 0 12px; }
+        .story-reader p:last-child { margin-bottom: 0; }
+        .story-reader h3 { margin: 0 0 16px; text-align: center; font-family: var(--read); font-size: 1.5rem; }
+        .story-h { margin: 20px 0 8px; font-size: 1.14rem; color: var(--primary); font-family: var(--read); }
+        .story-head { text-align: center; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+        .story-head h3 { margin: 0 0 4px; }
+        .story-meta { margin: 2px 0 0; font-family: var(--ui); font-size: .82rem; color: var(--muted); }
+        .story-source { margin: 10px 0 0; font-family: var(--ui); font-size: .8rem; color: var(--secondary); line-height: 1.7; }
+        .story-refs { font-family: var(--ui); font-size: .78rem; color: var(--accent); margin: 6px 0 0; }
+        .muted-ref { color: var(--muted); }
+        .story-lessons { margin: 6px 0 14px; padding-inline-start: 22px; font-family: var(--ui); font-size: 1rem; line-height: 1.95; }
+        .story-caution { font-family: var(--ui); font-size: .85rem; background: var(--surface-2); border-inline-start: 3px solid var(--secondary); padding: 10px 12px; border-radius: 8px; line-height: 1.85; }
+        .story-note { margin-top: 16px; font-family: var(--ui); font-size: .88rem; }
+        .story-note summary { cursor: pointer; color: var(--primary); font-weight: 600; padding: 8px 0; }
+        .story-note h4 { margin: 14px 0 6px; color: var(--primary); }
+        .story-note ul { padding-inline-start: 20px; line-height: 1.95; }
+
+        /* ---------- names ---------- */
+        .names-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 9px;
+        }
+        .name-tag {
+            background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+            padding: 10px 8px; text-align: center; font-family: var(--read); font-size: 1.04rem;
+            transition: transform .18s, border-color .18s, color .18s;
+        }
+        .name-tag:hover { border-color: var(--secondary); color: var(--primary); transform: translateY(-2px); }
+
+        /* ---------- pagination ---------- */
+        .pagination {
+            display: flex; gap: 8px; align-items: center; justify-content: center;
+            flex-wrap: wrap; margin-top: 14px; color: var(--muted); font-size: .88rem;
+        }
+        .page-btn {
+            background: var(--card); color: var(--primary); border: 1px solid var(--border);
+            border-radius: 10px; padding: 8px 14px; font-weight: 600;
+        }
+        .page-btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--secondary); }
+        .page-btn:disabled { opacity: .45; cursor: default; }
+
+        /* ---------- footer + toast ---------- */
+        .footer {
+            margin-top: 10px; padding: 30px 20px; text-align: center;
+            background: var(--nav-bg); color: var(--nav-text);
+            border-top: 1px solid rgba(255,255,255,.08);
+        }
+        .footer p { margin: 0; font-family: var(--read); font-size: 1.02rem; }
+        .notification {
+            position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+            background: var(--nav-bg); color: var(--nav-text); border: 1px solid rgba(255,255,255,.14);
+            padding: 12px 22px; border-radius: 999px; font-size: .93rem; z-index: 9999;
+            box-shadow: 0 16px 40px -14px rgba(0,0,0,.6); display: none;
+        }
+
+        /* ---------- mobile ---------- */
+        @media (max-width: 900px) {
+            .wrap { grid-template-columns: 1fr; gap: 16px; padding: 6px 14px 36px; }
+            .span-2 { grid-column: auto; }
+        }
+        @media (max-width: 720px) {
+            .hdr-inner { padding: 8px 12px; gap: 8px; }
+            .brand { font-size: 1.28rem; }
+            .tabs { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; overflow: visible; padding-bottom: 2px; }
+            section { scroll-margin-top: 118px; }
+            .tabs a { font-size: .88rem; padding: 6px 11px; }
+            .theme-btn { margin-inline-start: auto; }
+            .hero { padding: 38px 16px 28px; }
+            .card { padding: 16px; border-radius: 16px; }
+            .card-head h2 { font-size: 1.14rem; }
+            .ayah { font-size: 1.24rem; line-height: 2.15; }
+            #quran-display { font-size: 1.24rem; line-height: 2.15; max-height: 340px; }
+            .scroll { padding: 14px; max-height: 400px; }
+            .story-reader { padding: 18px; font-size: 1.05rem; max-height: 440px; }
+            .names-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+            .player { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+            .controls { gap: 8px; }
+            .controls > select { flex: 1 1 100%; }
+            .controls > button { flex: 1 1 auto; }
+            .chips { display: none; }
+            .hadith-card, .zekr-card { font-size: 1rem; padding: 13px 14px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; animation: none !important; }
+        }
+    .faq-list{margin:0;padding:0}
+.faq-list dt{margin:14px 0 4px;font-size:15px}
+.faq-list dd{margin:0;color:var(--muted);line-height:1.9}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="hdr-inner">
+<a class="brand" href="/">☪️ الهُدى</a>
+<nav class="tabs" aria-label="أقسام الموقع"><a href="/quran/">القرآن الكريم</a><a href="/azkar/">الأذكار</a><a href="/stories/">قصص الأنبياء</a><a href="/names/">أسماء الله الحسنى</a><a href="/about/">عن موقع الهُدى</a><a href="/">الرئيسية</a></nav>
+</div></header>
+<main style="max-width:900px;margin:0 auto;padding:24px 16px 60px">
+<h1 style="font-size:24px;margin:0 0 10px">قصص الأنبياء</h1>
+<p style="color:#94a3b8;margin:0 0 22px;font-size:15px;line-height:1.9">قصص الأنبياء عليهم السلام مع مواضع ذكرهم في القرآن في موقع الهُدى.</p>
+<article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">آدم عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">أبو البشر</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: البقرة، الأعراف، الحجر، الإسراء، طه، ص</p><h3 style="font-size:16px;margin:16px 0 6px">خلقه وتكريمه</h3><p style="margin:0 0 8px;line-height:2">خلق الله آدم بيده من طين، ونفخ فيه من روحه، ثم أمر الملائكة بالسجود له تكريماً لا عبادة، فسجدوا جميعاً إلا إبليس استكبر وأبى. وعلّم الله آدم الأسماء كلها، فظهر فضل ما خصّه الله به من العلم على الملائكة حين عرضهم عليهم فعجزوا عن تسميتها.</p><p style="margin:0;font-size:13px;color:#94a3b8">البقرة 30-34 · الحجر 28-29 · ص 71-75 · الأعراف 11-12</p><h3 style="font-size:16px;margin:16px 0 6px">الجنة ثم الشجرة</h3><p style="margin:0 0 8px;line-height:2">أسكن الله آدم وزوجه الجنة، وأباح لهما كل شيء إلا شجرة واحدة نهاهما عنها. فوسوس لهما الشيطان وأقسم لهما إنه لمن الناصحين، حتى أكلا منها، فبدت لهما سوآتهما وطفقا يخصفان عليهما من ورق الجنة. ولم يكن ذلك خروجاً عن طاعة بإنكار، بل زلة تابا منها إلى الله.</p><p style="margin:0;font-size:13px;color:#94a3b8">البقرة 35 · الأعراف 19-22 · طه 120-121</p><h3 style="font-size:16px;margin:16px 0 6px">التوبة والهبوط إلى الأرض</h3><p style="margin:0 0 8px;line-height:2">تلقّى آدم من ربه كلمات فتاب عليه، وقالا معاً: ربنا ظلمنا أنفسنا وإن لم تغفر لنا وترحمنا لنكونن من الخاسرين. فأهبطهما الله إلى الأرض مستخلفين فيها، وجعلها دار عمل وابتلاء، وأخبر أنه من اتبع هداه فلا خوف عليه ولا هو يحزن.</p><p style="margin:0;font-size:13px;color:#94a3b8">البقرة 36-38 · الأعراف 23 · طه 122-123</p><h3 style="font-size:16px;margin:16px 0 6px">ابنا آدم</h3><p style="margin:0 0 8px;line-height:2">ذكر القرآن قصة ابني آدم حين قرّب أحدهما قرباناً فتُقبّل منه ولم يُتقبل من الآخر، فحسده وقتله، ثم ندم حيث لم يدرِ ما يفعل بجسده حتى بعث الله غراباً يبحث في الأرض ليريه كيف يواري سوأة أخيه. والقرآن لا يسمي الابنين، وإنما أسماؤهما جاءت من روايات لا تثبت.</p><p style="margin:0;font-size:13px;color:#94a3b8">المائدة 27-31</p><h3 style="font-size:16px;margin:16px 0 6px">ما لم يثبت في قصته</h3><p style="margin:0 0 8px;line-height:2">ما يُروى من أسماء أبنائه، وطول عمره بالتفصيل، وقصة الحية التي دخلت الجنة، وكونه دفن في مكان معيّن — كل ذلك من روايات ضعيفة أو إسرائيلية لا يثبت بها خبر، فلا ننقله هنا كحقيقة. الثابت أن آدم نبي مكلَّم، وأن الشيطان عدوّه وعدوّ بنيه إلى قيام الساعة.</p><p style="margin:0;font-size:13px;color:#94a3b8">—</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">إدريس عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">من أوائل الأنبياء بعد آدم</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: مريم، الأنبياء</p><h3 style="font-size:16px;margin:16px 0 6px">ما أثبته القرآن</h3><p style="margin:0 0 8px;line-height:2">قال الله تعالى: واذكر في الكتاب إدريس إنه كان صديقاً نبياً، ورفعناه مكاناً عليّاً. وذكره الله في جملة من أثنى عليهم بالصبر فقال: وإسماعيل وإدريس وذا الكفل كلٌّ من الصابرين، وأدخلهم في رحمته.</p><p style="margin:0;font-size:13px;color:#94a3b8">مريم 56-57 · الأنبياء 85-86</p><h3 style="font-size:16px;margin:16px 0 6px">ما لا يصح أن نضيفه</h3><p style="margin:0 0 8px;line-height:2">لم يذكر القرآن لإدريس زمناً ولا مكاناً ولا قصة، ولم يثبت في السنة الصحيحة تفصيل لخبره. وما يُروى من أنه أول من خط بالقلم، أو أول من خاط الثياب، أو أنه رُفع إلى السماء الرابعة، أو أنه إدريس المذكور في التوراة باسم أخنوخ — تفاصيل من روايات وإسرائيليات، لا نعرضها هنا على أنها من دين الله.</p><p style="margin:0;font-size:13px;color:#94a3b8">—</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">نوح عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">شيخ المرسلين</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: الأعراف، يونس، هود، المؤمنون، الشعراء، القمر، نوح</p><h3 style="font-size:16px;margin:16px 0 6px">أول رسول إلى قومه</h3><p style="margin:0 0 8px;line-height:2">أرسل الله نوحاً إلى قومه بعد أن عبدوا الأصنام، فدعاهم إلى عبادة الله وحده: اعبدوا الله ما لكم من إله غيره، إني أخاف عليكم عذاب يوم عظيم. وذكر القرآن أنه لبث في قومه يدعوهم ألف سنة إلا خمسين عاماً، فما آمن معه إلا قليل.</p><p style="margin:0;font-size:13px;color:#94a3b8">هود 25-27 · الأعراف 59-64 · العنكبوت 14</p><h3 style="font-size:16px;margin:16px 0 6px">دعوة لا تهدأ</h3><p style="margin:0 0 8px;line-height:2">قال نوح: رب إني دعوت قومي ليلاً ونهاراً، فلم يزدهم دعائي إلا فراراً. ودعاهم سراً وجهاراً، فجعلوا أصابعهم في آذانهم واستغشوا ثيابهم واستكبروا استكباراً. وكانوا يسخرون منه كلما مرّ عليهم ملأ من قومه. وردّ على استكبارهم بأنه لا يملك خزائن الله ولا يعلم الغيب ولا يقول إنه ملك، وأنه مأمور بالعدل فيمن آمن.</p><p style="margin:0;font-size:13px;color:#94a3b8">نوح 5-9 · هود 27-33, 38</p><h3 style="font-size:16px;margin:16px 0 6px">السفينة والطوفان</h3><p style="margin:0 0 8px;line-height:2">أمره الله أن يصنع الفلك بأعينه ووحيه، فطفق يصنعها وكلما مرّ عليه ملأ من قومه سخروا منه. فلما جاء أمر الله وفار التنور، حمل فيها من كل زوجين اثنين وأهله إلا من سبق عليه القول، وقال: اركبوا فيها بسم الله مجراها ومرساها. وجرت بهم في موج كالجبال، ونادى نوح ابنه الذي كان في معزل فلم يستجب، فحال بينهما الموج فكان من المغرقين.</p><p style="margin:0;font-size:13px;color:#94a3b8">هود 36-43 · المؤمنون 27</p><h3 style="font-size:16px;margin:16px 0 6px">النجاة والدرس</h3><p style="margin:0 0 8px;line-height:2">أغرق الله المكذبين، واستوت السفينة على الجودي، وقيل: يا أرض ابلعي ماءك ويا سماء أقلعي. وسأل نوح ربه عن ابنه فأجابه: إنه ليس من أهلك، إنه عمل غير صالح. فليس النسب نجاة، وإنما العمل والإيمان. وضرب الله مثلاً لامرأة نوح وامرأة لوط: كانتا تحت عبدين من عبادنا صالحين فخانتاهما فما أغنى عنهما من الله شيئاً.</p><p style="margin:0;font-size:13px;color:#94a3b8">هود 44-47 · التحريم 10</p><h3 style="font-size:16px;margin:16px 0 6px">ما لم يثبت</h3><p style="margin:0 0 8px;line-height:2">أسماء أبنائه الثلاثة، وأعمارهم، وأسماء من ركب معه، وتفاصيل أنواء الطوفان ومدته بالضبط — كلها روايات لا تثبت. الثابت: الرسالة، والدعوة الطويلة، والسفينة، والطوفان، وإغراق المكذبين، ونجاة المؤمنين.</p><p style="margin:0;font-size:13px;color:#94a3b8">—</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">هود عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">رسول إلى عاد</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: الأعراف، هود، الشعراء، الأحقاف، الحاقة، الفجر</p><h3 style="font-size:16px;margin:16px 0 6px">إلى قوم عاد</h3><p style="margin:0 0 8px;line-height:2">أرسل الله هوداً إلى عاد، وكانوا أمة قوية في الأحقاف، مكّنهم الله في الأرض وزادهم في الخلق بسطة. فدعاهم: اعبدوا الله ما لكم من إله غيره، أفلا تتقون. فقيل له: إنا نراك في سفاهة وإنا لنظنك من الكاذبين.</p><p style="margin:0;font-size:13px;color:#94a3b8">الأعراف 65-67 · الأحقاف 21</p><h3 style="font-size:16px;margin:16px 0 6px">حجة هود عليهم</h3><p style="margin:0 0 8px;line-height:2">ردّ عليهم بأنه على بينة من ربه، وأنه لا يريد جزاءً على الدعوة، وذكّرهم بأن الله جعلهم خلفاء من بعد قوم نوح وزادهم في الخلق بسطة، ونبّههم إلى عبثهم في الأرض: أتبنون بكل ريع آية تعبثون، وتتخذون مصانع كأنكم تخلدون، وإذا بطشتم بطشتم جبارين.</p><p style="margin:0;font-size:13px;color:#94a3b8">هود 50-57 · الشعراء 128-130</p><h3 style="font-size:16px;margin:16px 0 6px">العذاب والنجاة</h3><p style="margin:0 0 8px;line-height:2">استكبروا وقالوا: إن هذا إلا خلق الأولين. فأهلكهم الله بريح صرصر عاتية، سخّرها عليهم سبع ليالٍ وثمانية أيام حسوماً، فأصبحوا كأنهم أعجاز نخل خاوية. وأما عاد فقد أهلكوا بريح صرصر، ونُجّي هود والذين آمنوا معه برحمة من الله.</p><p style="margin:0;font-size:13px;color:#94a3b8">هود 57-58 · الحاقة 6-8 · الذاريات 41-42</p><h3 style="font-size:16px;margin:16px 0 6px">ما لم يثبت</h3><p style="margin:0 0 8px;line-height:2">أسماء مدن عاد وقصورها التفصيلية، ومدة الدعوة، وموضع قبر هود — لا تثبت. وذُكرت إرم ذات العماد في سورة الفجر في سياق عاد، والتفاصيل الشعبية عنها ليست من القرآن.</p><p style="margin:0;font-size:13px;color:#94a3b8">الفجر 6-8</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">صالح عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">رسول إلى ثمود</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: الأعراف، هود، الشعراء، الحجر، النمل، الشمس، القمر</p><h3 style="font-size:16px;margin:16px 0 6px">إلى ثمود</h3><p style="margin:0 0 8px;line-height:2">أرسل الله صالحاً إلى ثمود، وهم أمة قوية خلفت عاداً في الأرض، ورثوا ديارهم، ونحتوا من الجبال بيوتاً. دعاهم: اعبدوا الله ما لكم من إله غيره، قد جاءتكم بينة من ربكم.</p><p style="margin:0;font-size:13px;color:#94a3b8">الأعراف 73-74 · الحجر 80-82</p><h3 style="font-size:16px;margin:16px 0 6px">الناقة والآية</h3><p style="margin:0 0 8px;line-height:2">طلبوا آية، فأخرج الله لهم الناقة من الصخرة على ما قصّ القرآن من بينة، وقال لهم صالح: هذه ناقة الله لكم آية، فذروها تأكل في أرض الله، ولا تمسوها بسوء فيأخذكم عذاب أليم. وعيّن لهم حداً: تمتعوا في داركم ثلاثة أيام، ذلك وعد غير مكذوب.</p><p style="margin:0;font-size:13px;color:#94a3b8">الأعراف 73 · هود 64-65 · الشعراء 155-156</p><h3 style="font-size:16px;margin:16px 0 6px">العقر والهلاك</h3><p style="margin:0 0 8px;line-height:2">تآمر تسعة رهط منهم على عقرها، فانبعث أشقاها فعقرها، ثم قالوا: يا صالح ائتنا بما تعدنا إن كنت من المرسلين. فأخذتهم الرجفة فأصبحوا في دارهم جاثمين، وأخذتهم الصيحة والطاغية، وأصبحوا في مساكنهم كما لم يغنوا فيها. ونجّى الله صالحاً والذين آمنوا معه.</p><p style="margin:0;font-size:13px;color:#94a3b8">الأعراف 77-78 · هود 65-68 · الحاقة 5 · الشمس 11-15</p><h3 style="font-size:16px;margin:16px 0 6px">ما لم يثبت</h3><p style="margin:0 0 8px;line-height:2">أسماء القتلة، وقصة خروج الناقة من الصخرة بتفصيلها الشعبي، وطول ثمود — لا يثبت منها شيء. الثابت: الناقة آية، وعقرها، وإنذار ثلاثة أيام، والهلاك.</p><p style="margin:0;font-size:13px;color:#94a3b8">—</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">إبراهيم عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">خليل الله وأبو الأنبياء</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: البقرة، الأنعام، مريم، الأنبياء، العنكبوت، الصافات</p><h3 style="font-size:16px;margin:16px 0 6px">حواره مع أبيه وقومه</h3><p style="margin:0 0 8px;line-height:2">نشأ إبراهيم في قوم يعبدون الأصنام والكواكب، وكان أبوه آزر ممن يعبدها. فدعا أباه برفق: يا أبتِ لم تعبد ما لا يسمع ولا يبصر ولا يغني عنك شيئاً. وقرّر القرآن أن آزر كان من المشركين، فهو ليس نبياً ولا رسولاً، خلافاً لما يشيع.</p><p style="margin:0;font-size:13px;color:#94a3b8">الأنعام 74 · مريم 41-48 · التوبة 114</p><h3 style="font-size:16px;margin:16px 0 6px">النظر في الملكوت</h3><p style="margin:0 0 8px;line-height:2">أرى الله إبراهيم ملكوت السماوات والأرض ليكون من الموقنين، فنظر في الكوكب والقمر والشمس، فلما أفلت قال: لا أحب الآفلين. ثم أعلن: إني وجهت وجهي للذي فطر السماوات والأرض حنيفاً وما أنا من المشركين.</p><p style="margin:0;font-size:13px;color:#94a3b8">الأنعام 75-79</p><h3 style="font-size:16px;margin:16px 0 6px">تحطيم الأصنام والنار</h3><p style="margin:0 0 8px;line-height:2">جعل إبراهيم أصنام قومه جذاذاً إلا كبيراً لهم لعلهم إليه يرجعون، فسألهم: أتعبدون ما تنحتون؟ فلم يجدوا جواباً إلا أن قالوا: حرّقوه وانصروا آلهتكم إن كنتم فاعلين. فأوقدوا ناراً عظيمة وألقوه فيها، فقال الله: يا نار كوني برداً وسلاماً على إبراهيم. وخرج منها سالماً، وأرادوا به كيداً فجعلهم الله الأخسرين.</p><p style="margin:0;font-size:13px;color:#94a3b8">الأنبياء 51-70 · الصافات 83-98</p><h3 style="font-size:16px;margin:16px 0 6px">الهجرة والذبح والبيت</h3><p style="margin:0 0 8px;line-height:2">هاجر إبراهيم إلى الأرض المباركة وقال: إني ذاهب إلى ربي سيهدين. ثم ابتلاه الله بأعظم ابتلاء: أمره في المنام بذبح ابنه إسماعيل، فاستسلم الأب والابن، فلما أسلما وتلّه للجبين نودي: قد صدّقت الرؤيا، وفديناه بذبح عظيم. ثم أسكن إسماعيل وامرأته في وادٍ غير ذي زرع عند البيت المحرم، ورفع إبراهيم وإسماعيل القواعد من البيت داعيين: ربنا تقبل منا إنك أنت السميع العليم.</p><p style="margin:0;font-size:13px;color:#94a3b8">الصافات 99-107 · إبراهيم 35-41 · البقرة 125-129</p><h3 style="font-size:16px;margin:16px 0 6px">إمامة الناس وبشارة الملائكة</h3><p style="margin:0 0 8px;line-height:2">قال الله: إني جاعلك للناس إماماً، قال: ومن ذريتي، قال: لا ينال عهدي الظالمين. وجاءته الملائكة بالبشرى بإسحاق ومن وراء إسحاق يعقوب، فتعجبت امرأته، فقالوا: أتعجبين من أمر الله؟ رحمة الله وبركاته عليكم أهل البيت.</p><p style="margin:0;font-size:13px;color:#94a3b8">البقرة 124 · هود 69-73 · الذاريات 24-30</p><h3 style="font-size:16px;margin:16px 0 6px">ما لم يثبت</h3><p style="margin:0 0 8px;line-height:2">اسم النار التي أُلقي فيها، وتفاصيل رحلته إلى مصر وقصة ملكها، وقصة النمرود والبعوضة، وأسماء أمه وزوجاته — كلها من روايات وإسرائيليات. والقرآن يسمي أباه آزر ويقرر أنه كان مشركاً، فليس بنبي.</p><p style="margin:0;font-size:13px;color:#94a3b8">—</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">لوط عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">رسول إلى أهل سدوم</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: الأعراف، هود، الحجر، العنكبوت، الشعراء، القمر</p><h3 style="font-size:16px;margin:16px 0 6px">إلى قومه</h3><p style="margin:0 0 8px;line-height:2">آمن لوط بإبراهيم وهاجر معه، ثم أرسله الله إلى قومه الذين ارتكبوا فاحشة لم يسبقهم بها أحد من العالمين، فقال: أتأتون الفاحشة ما سبقكم بها من أحد من العالمين، إنكم لتأتون الرجال وتقطعون السبيل وتأتون في ناديكم المنكر.</p><p style="margin:0;font-size:13px;color:#94a3b8">العنكبوت 26-29 · الأعراف 80-82</p><h3 style="font-size:16px;margin:16px 0 6px">الموقف الصعب</h3><p style="margin:0 0 8px;line-height:2">أنذرهم فاستهزءوا وطلبوا منه أن يأتيهم بعذاب الله إن كان من الصادقين. وجاءه الملائكة في صورة رجال ضيفاً، فسيء بهم وضاق بهم ذرعاً، وقال: هذا يوم عصيب. وجاءه قومه يهرعون إليه، فقال: يا قوم هؤلاء بناتي هن أطهر لكم فاتقوا الله ولا تخزون في ضيفي، وقال في شدة: لو أن لي بكم قوة أو آوي إلى ركن شديد.</p><p style="margin:0;font-size:13px;color:#94a3b8">هود 77-81 · العنكبوت 29 · القمر 37</p><h3 style="font-size:16px;margin:16px 0 6px">النجاة والعذاب</h3><p style="margin:0 0 8px;line-height:2">أخبره الملائكة أنهم رسل الله، وأن لن يصيبه قومه بسوء، وأمروه: فأسِر بأهلك بقطع من الليل ولا يلتفت منكم أحد إلا امرأتك إنه مصيبها ما أصابهم. فلما جاء أمر الله أُهلك القوم، وجعل الله عالي قريتهم سافلها، وأمطر عليهم حجارة من سجيل منضود.</p><p style="margin:0;font-size:13px;color:#94a3b8">هود 81-83 · الحجر 74 · الشعراء 173</p><h3 style="font-size:16px;margin:16px 0 6px">امرأته وما لم يثبت</h3><p style="margin:0 0 8px;line-height:2">ضرب الله امرأة لوط مثلاً في الخيانة، وهي خيانة في الدين لا في الفراش، كما قال: كانتا تحت عبدين من عبادنا صالحين فخانتاهما فما أغنى عنهما من الله شيئاً. أما أسماء القرى، وأسماء الملائكة، وتفاصيل ما فعله القوم ليلة الهلاك — فلا تثبت.</p><p style="margin:0;font-size:13px;color:#94a3b8">التحريم 10 · هود 81</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">إسماعيل عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">الذبيح وابن إبراهيم</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: البقرة، مريم، الأنبياء، الصافات</p><h3 style="font-size:16px;margin:16px 0 6px">صدق الوعد</h3><p style="margin:0 0 8px;line-height:2">قال الله: واذكر في الكتاب إسماعيل إنه كان صادق الوعد وكان رسولاً نبياً. وكان يأمر أهله بالصلاة والزكاة وكان عند ربه مرضياً. وهو الابن الذي بشّر الله به إبراهيم على الكبر، والذي امتحن الله به أباه في الرؤيا.</p><p style="margin:0;font-size:13px;color:#94a3b8">مريم 54-55 · الصافات 101-107</p><h3 style="font-size:16px;margin:16px 0 6px">الذبيح</h3><p style="margin:0 0 8px;line-height:2">رأى إبراهيم في المنام أنه يذبحه، فعرض عليه الأمر، فأجاب: يا أبت افعل ما تؤمر ستجدني إن شاء الله من الصابرين. فلما أسلما وتلّه للجبين نودي: يا إبراهيم قد صدّقت الرؤيا، وفديناه بذبح عظيم. وجمهور أهل العلم على أن الذبيح إسماعيل، وهو ظاهر السياق.</p><p style="margin:0;font-size:13px;color:#94a3b8">الصافات 100-107</p><h3 style="font-size:16px;margin:16px 0 6px">معه في البيت الحرام</h3><p style="margin:0 0 8px;line-height:2">شارك إسماعيل أباه في رفع قواعد الكعبة، ودعوا: ربنا تقبل منا إنك أنت السميع العليم، وابعث فيهم رسولاً منهم. ومن ذريته كان خاتم النبيين محمد ﷺ. وقد ثبت في صحيح البخاري خبر إسكانه ووالدته في الوادي، وفوران زمزم لهما.</p><p style="margin:0;font-size:13px;color:#94a3b8">البقرة 125-129 · صحيح البخاري</p><h3 style="font-size:16px;margin:16px 0 6px">ما لم يثبت</h3><p style="margin:0 0 8px;line-height:2">أسماء زوجاته وأولاده بالتفصيل، وقصة الرمي في صحراء مكة بتفاصيلها المتشعبة، وعدد عمره — لا يثبت منها إلا ما ثبت في الحديث الصحيح.</p><p style="margin:0;font-size:13px;color:#94a3b8">—</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">إسحاق عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">ابن إبراهيم</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: البقرة، هود، الأنبياء، الصافات</p><h3 style="font-size:16px;margin:16px 0 6px">البشرى</h3><p style="margin:0 0 8px;line-height:2">بشّرت الملائكة إبراهيم وامرأته بإسحاق، ومن وراء إسحاق يعقوب، فتعجبت امرأته من ولادة بعد الكبر، فقيل لها: أتعجبين من أمر الله؟ رحمة الله وبركاته عليكم أهل البيت إنه حميد مجيد. وقال الله: وبشرناه بإسحاق نبياً من الصالحين.</p><p style="margin:0;font-size:13px;color:#94a3b8">هود 69-73 · الصافات 112-113</p><h3 style="font-size:16px;margin:16px 0 6px">من ذرية الأنبياء</h3><p style="margin:0 0 8px;line-height:2">جعل الله النبوة في ذرية إبراهيم، وكان إسحاق أحد الأبناء الذين بارك الله عليهم، ومن نسله يعقوب ثم بنو إسرائيل. قال الله: ووهبنا له إسحاق ويعقوب كلاًّ هدينا.</p><p style="margin:0;font-size:13px;color:#94a3b8">الأنعام 84 · الأنبياء 72 · البقرة 132-133</p><h3 style="font-size:16px;margin:16px 0 6px">ما لم يثبت</h3><p style="margin:0 0 8px;line-height:2">القرآن لا يفصّل حياة إسحاق ولا يذكر رسالته إلى قوم معينين ولا عمره. وما يُروى من قصص له في كتب الإسرائيليات لا نعتمده، ونكتفي بما أثبته القرآن من نبوته وبركته.</p><p style="margin:0;font-size:13px;color:#94a3b8">—</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">يعقوب عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">إسرائيل</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: البقرة، آل عمران، يوسف</p><h3 style="font-size:16px;margin:16px 0 6px">إسرائيل وأولاده</h3><p style="margin:0 0 8px;line-height:2">يعقوب بن إسحاق، وهو إسرائيل الذي ينسب إليه بنو إسرائيل. قال الله في ذكر نعمه على بني إسرائيل: كل الطعام كان حلاً لبني إسرائيل إلا ما حرم إسرائيل على نفسه من قبل أن تنزل التوراة. وكان يعقوب نبياً من ذرية إبراهيم.</p><p style="margin:0;font-size:13px;color:#94a3b8">آل عمران 93 · البقرة 132-133 · مريم 49</p><h3 style="font-size:16px;margin:16px 0 6px">بلاؤه في يوسف</h3><p style="margin:0 0 8px;line-height:2">ابتُلي يعقوب في ابنه يوسف حين ألقاه إخوته في الجب وجاؤوا أباهم على قميصه بدم كذب، فما رآه إلا صبراً جميلاً: قال بل سوّلت لكم أنفسكم أمراً فصبر جميل والله المستعان على ما تصفون. ثم عاش سنين يُحزن عليه حتى ابيضّت عيناه من الحزن.</p><p style="margin:0;font-size:13px;color:#94a3b8">يوسف 11-18, 84-86</p><h3 style="font-size:16px;margin:16px 0 6px">الفرج واللقاء</h3><p style="margin:0 0 8px;line-height:2">أخبره القادمون من مصر بوجود يوسف، فقال لأبنائه: اذهبوا فتحسّسوا من يوسف وأخيه ولا تيأسوا من روح الله. فلما فصلت العير قال: إني لأجد ريح يوسف. وحين وصل القميص إلى وجهه ارتدّ بصيراً، ثم جمع الله بينه وبين ابنه، وخرّوا له سجداً، وقال يوسف: هذا تأويل رؤياي من قبل.</p><p style="margin:0;font-size:13px;color:#94a3b8">يوسف 87-100</p><h3 style="font-size:16px;margin:16px 0 6px">وصيته</h3><p style="margin:0 0 8px;line-height:2">لما حضر يعقوب الموت جمع أبناءه وسألهم: ما تعبدون من بعدي؟ قالوا: نعبد إلهك وإله آبائك إبراهيم وإسماعيل وإسحاق إلهاً واحداً ونحن له مسلمون. فكانت وصيته التوحيد، وهي أعظم ما يتركه الوالد لولده.</p><p style="margin:0;font-size:13px;color:#94a3b8">البقرة 132-133</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">يوسف عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">الصدّيق</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: سورة يوسف، الأنعام، غافر</p><h3 style="font-size:16px;margin:16px 0 6px">الرؤيا والحسد</h3><p style="margin:0 0 8px;line-height:2">رأى يوسف وهو صغير أحد عشر كوكباً والشمس والقمر له ساجدين، فقصّها على أبيه فنهاه عن قصّها على إخوته خشية كيدهم. ثم ألقاه إخوته في الجبّ حسداً، فالتقطته سيارة وباعوه بثمن بخس دراهم معدودة، فانتقل من كنف أبيه إلى دار العبودية في مصر.</p><p style="margin:0;font-size:13px;color:#94a3b8">يوسف 4-20</p><h3 style="font-size:16px;margin:16px 0 6px">العفاف والسجن</h3><p style="margin:0 0 8px;line-height:2">راوَدته امرأة العزيز عن نفسه وغلّقت الأبواب، فقال: معاذ الله إنه ربي أحسن مثواي. واستبقا الباب وقدّت قميصه من دبر، فلما رأت السيد قرينة قالت هو الذي حاولها، وشهد شاهد من أهلها ببراءته. ثم شاع الخبر، واختار يوسف السجن على المعصية: رب السجن أحب إليّ مما يدعونني إليه.</p><p style="margin:0;font-size:13px;color:#94a3b8">يوسف 21-35</p><h3 style="font-size:16px;margin:16px 0 6px">التأويل والتمكين</h3><p style="margin:0 0 8px;line-height:2">في السجن فسّر الرؤى، وطلب من الفتى الناجي أن يذكره عند الملك، فلبث بضع سنين. ثم فسّر رؤيا الملك السبع البقرات، واقترح خطة زراعية للسنين العجاف، فقرّبه الملك وقال: إنك اليوم لدينا مكين أمين، فجعله على خزائن الأرض.</p><p style="margin:0;font-size:13px;color:#94a3b8">يوسف 36-57</p><h3 style="font-size:16px;margin:16px 0 6px">العفو واللقاء</h3><p style="margin:0 0 8px;line-height:2">جاء إخوته يطلبون الطعام ولم يعرفوه، فطلب أخاه بنيامين، ثم كشف لهم نفسه بعد ذلك قائلاً: أنا يوسف وهذا أخي. وقال: لا تثريب عليكم اليوم يغفر الله لكم وهو أرحم الراحمين. وطلب أن يُحمل قميصه إلى أبيه ليرتدّ بصره، ثم جمع الله الشمل.</p><p style="margin:0;font-size:13px;color:#94a3b8">يوسف 58-101</p><h3 style="font-size:16px;margin:16px 0 6px">ما لم يثبت</h3><p style="margin:0 0 8px;line-height:2">اسم امرأة العزيز، واسم الملك، وتفاصيل السجن والجبّ بأسمائها — روايات لا تُبنى عليها قصة. العبرة التي قصّها القرآن نفسه: لقد كان في يوسف وإخوته آيات للسائلين.</p><p style="margin:0;font-size:13px;color:#94a3b8">يوسف 7</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">أيوب عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">مثال الصبر</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: الأنبياء، ص</p><h3 style="font-size:16px;margin:16px 0 6px">البلاء والنداء</h3><p style="margin:0 0 8px;line-height:2">ذكر الله أيوب في جملة أنبيائه، وأثنى عليه بصبره. ناداه ربه: أني مسّني الضر وأنت أرحم الراحمين، فاستجاب الله له وكشف ما به من ضر، وآتاه أهله ومثلهم معهم رحمة من عنده وذكرى للعابدين.</p><p style="margin:0;font-size:13px;color:#94a3b8">الأنبياء 83-84</p><h3 style="font-size:16px;margin:16px 0 6px">في سورة ص</h3><p style="margin:0 0 8px;line-height:2">قال الله: واذكر عبدنا أيوب إذ نادى ربه أني مسّني الشيطان بنصب وعذاب، اركض برجلك هذا مغتسل بارد وشراب. وأمره: وخذ بيدك ضغثاً فاضرب به ولا تحنث، إنا وجدناه صابراً نعم العبد إنه أوّاب.</p><p style="margin:0;font-size:13px;color:#94a3b8">ص 41-44</p><h3 style="font-size:16px;margin:16px 0 6px">ما لم يثبت</h3><p style="margin:0 0 8px;line-height:2">مدة مرضه (ثماني عشرة سنة أو غيرها)، واسم امرأته، وقصة الدود الذي كان يأكل جسده، ومكانه — كلها روايات إسرائيلية لا تثبت. القرآن لا يذكر إلا البلاء والدعاء والكشف، ولا يذكر سبب البلاء ولا شكوى زوجته.</p><p style="margin:0;font-size:13px;color:#94a3b8">—</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">شعيب عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">خطيب الأنبياء</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: الأعراف، هود، الشعراء، العنكبوت، ص</p><h3 style="font-size:16px;margin:16px 0 6px">إلى مدين</h3><p style="margin:0 0 8px;line-height:2">أرسل الله شعيباً إلى أهل مدين، وكانوا يطفّفون المكيال والميزان ويأخذون أموال الناس بالباطل. فدعاهم: يا قوم اعبدوا الله ما لكم من إله غيره، وأوفوا الكيل والميزان بالقسط ولا تبخسوا الناس أشياءهم ولا تعثوا في الأرض مفسدين.</p><p style="margin:0;font-size:13px;color:#94a3b8">الأعراف 85 · هود 84-85</p><h3 style="font-size:16px;margin:16px 0 6px">دعوته وحجته</h3><p style="margin:0 0 8px;line-height:2">قالوا له مستهزئين: أصلاتك تأمرك أن نترك ما يعبد آباؤنا أو أن نفعل في أموالنا ما نشاء؟ فردّ: يا قوم أرأيتم إن كنت على بينة من ربي ورزقني منه رزقاً حسناً، وما أريد أن أخالفكم إلى ما أنهاكم عنه، إن أريد إلا الإصلاح ما استطعت وما توفيقي إلا بالله.</p><p style="margin:0;font-size:13px;color:#94a3b8">هود 87-88</p><h3 style="font-size:16px;margin:16px 0 6px">العذاب</h3><p style="margin:0 0 8px;line-height:2">كذّبوه وتوعّدوه بالرجم والإخراج من القرية، فتوعدهم بعذاب يوم الظلة، وأخذتهم الرجفة والصيحة، فأصبحوا في ديارهم جاثمين. وأما أصحاب الأيكة فقد كذّبوا شعيباً أيضاً فأخذهم عذاب يوم الظلة إنه كان عذاب يوم عظيم.</p><p style="margin:0;font-size:13px;color:#94a3b8">هود 91-95 · الشعراء 176-189 · الأعراف 88-93</p><h3 style="font-size:16px;margin:16px 0 6px">مسألة تُنسب إليه</h3><p style="margin:0 0 8px;line-height:2">يذكر بعض المفسرين أن شعيباً هو الرجل الذي زوّج موسى ابنته في مدين، لكن القرآن لا يسميه ولا يقطع بذلك، فلا نجزم. وما يُروى من تفاصيل عن قومه وأسواقهم لا يثبت.</p><p style="margin:0;font-size:13px;color:#94a3b8">القصص 23-28</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">موسى عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">كليم الله</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: البقرة، الأعراف، طه، القصص، الشعراء، النمل، الكهف</p><h3 style="font-size:16px;margin:16px 0 6px">المولد والنجاة</h3><p style="margin:0 0 8px;line-height:2">وُلد موسى في زمن فرعون الذي كان يذبح أبناء بني إسرائيل، فأوحى الله لأمه أن ترضعه فإذا خافت عليه أن تلقه في اليم ولا تخافي ولا تحزني إنا رادوه إليك. فالتقطه آل فرعون، وردّه الله إلى أمه، ونشأ في بيت عدوّه.</p><p style="margin:0;font-size:13px;color:#94a3b8">القصص 7-13 · طه 38-40</p><h3 style="font-size:16px;margin:16px 0 6px">الخروج إلى مدين</h3><p style="margin:0 0 8px;line-height:2">خرج موسى من مصر خائفاً يترقب بعد أن وكز رجلاً من قوم فرعون فقضى عليه خطأً، وقال: رب نجني من القوم الظالمين. فلما وصل ماء مدين سقى للفتاتين، ثم دعا: رب إني لما أنزلت إليّ من خير فقير، فزوّجه أبوهما إحدى ابنتيه على أن يأجره ثماني حجج.</p><p style="margin:0;font-size:13px;color:#94a3b8">القصص 14-28</p><h3 style="font-size:16px;margin:16px 0 6px">النداء في الطور</h3><p style="margin:0 0 8px;line-height:2">لما قضى الأجل وسار بأهله آنس من جانب الطور ناراً، فلما أتاها نودي: يا موسى إني أنا ربك فاخلع نعليك إنك بالواد المقدس طوى. وأُعطي الآيات: العصا واليد البيضاء، وسأل ربه أن يشدّ أزره بأخيه هارون.</p><p style="margin:0;font-size:13px;color:#94a3b8">طه 9-36 · القصص 29-35 · النمل 7-12</p><h3 style="font-size:16px;margin:16px 0 6px">إلى فرعون والسحرة</h3><p style="margin:0 0 8px;line-height:2">قال الله: اذهب إلى فرعون إنه طغى. فدعاه موسى بلين قول، فأبى وقال: أنا ربكم الأعلى. فجمع السحرة، فألقوا حبالهم وعصيهم، ثم ألقى موسى عصاه فإذا هي تلقف ما يأفكون، فخرّ السحرة سجداً وقالوا: آمنا برب العالمين رب موسى وهارون.</p><p style="margin:0;font-size:13px;color:#94a3b8">طه 24, 42-70 · النازعات 24 · الأعراف 103-122</p><h3 style="font-size:16px;margin:16px 0 6px">الخروج والبحر</h3><p style="margin:0 0 8px;line-height:2">أمر الله موسى أن يسري بعباده ليلاً، فتبعهم فرعون بجنوده، فلما تراءى الجمعان قال أصحاب موسى: إنا لمدركون. قال: كلا إن معي ربي سيهدين. فأوحي إليه أن اضرب بعصاك البحر، فانفلق فكان كل فرق كالطود العظيم، فأنجى الله موسى وقومه وأغرق فرعون وجنوده.</p><p style="margin:0;font-size:13px;color:#94a3b8">الشعراء 52-68 · البقرة 50 · يونس 90-92</p><h3 style="font-size:16px;margin:16px 0 6px">الألواح والعجل</h3><p style="margin:0 0 8px;line-height:2">واعد الله موسى ثلاثين ليلة وأتمها بعشر، فلما جاء لميقاته قال: رب أرني أنظر إليك، قال: لن تراني ولكن انظر إلى الجبل فإن استقر مكانه فسوف تراني، فلما تجلى ربه للجبل جعله دكاً وخرّ موسى صعقاً. وفي غيبته عبد قومه العجل الذي صنعه لهم السامري، فرجع موسى غضبان أسفاً.</p><p style="margin:0;font-size:13px;color:#94a3b8">الأعراف 142-154 · طه 83-98 · البقرة 51-54</p><h3 style="font-size:16px;margin:16px 0 6px">التيه والمن والسلوى</h3><p style="margin:0 0 8px;line-height:2">أنزل الله على بني إسرائيل المن والسلوى، وفجّر لهم من الحجر اثنتا عشرة عيناً، وظلّلهم الغمام. فلما أبوا القتال قال الله: فإنها محرّمة عليهم أربعين سنة يتيهون في الأرض. وبهذا التيه انقطع جيل من بني إسرائيل عن دخول الأرض المقدسة.</p><p style="margin:0;font-size:13px;color:#94a3b8">البقرة 57-61 · المائدة 20-26</p><h3 style="font-size:16px;margin:16px 0 6px">الخضر وما لم يثبت</h3><p style="margin:0 0 8px;line-height:2">قصة موسى مع العبد الصالح في سورة الكهف: الرحلة، والسفينة، والغلام، والجدار. والقرآن لا يسميه الخضر، ولا يثبت أنه نبي، وإنما يقول: عبداً من عبادنا آتيناه رحمة من عندنا. وما يُروى من اسم أم موسى وامرأته واسم فرعون لا يثبت.</p><p style="margin:0;font-size:13px;color:#94a3b8">الكهف 60-82</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">هارون عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">وزير موسى وأخوه</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: طه، القصص، مريم، الصافات</p><h3 style="font-size:16px;margin:16px 0 6px">الوزارة والنبوة</h3><p style="margin:0 0 8px;line-height:2">سأل موسى ربه: واجعل لي وزيراً من أهلي، هارون أخي، اشدد به أزري وأشركه في أمري. فاستجاب الله: قد أوتيت سؤلك يا موسى. وقال: ووهبنا له من رحمتنا أخاه هارون نبياً.</p><p style="margin:0;font-size:13px;color:#94a3b8">طه 29-36 · القصص 34-35 · مريم 53</p><h3 style="font-size:16px;margin:16px 0 6px">مع فرعون</h3><p style="margin:0 0 8px;line-height:2">كان هارون مع موسى في مواجهة فرعون، وقال له موسى: أبلغه القول ليناً لعله يتذكر أو يخشى. ولما اجتمع السحرة كانا معاً، وآمنا برب العالمين.</p><p style="margin:0;font-size:13px;color:#94a3b8">طه 42-70 · يونس 75-81</p><h3 style="font-size:16px;margin:16px 0 6px">موقفه من العجل</h3><p style="margin:0 0 8px;line-height:2">حين ذهب موسى لميقات ربه استخلف هارون على قومه وقال: اصلح ولا تتبع سبيل المفسدين. فلما عبدوا العجل نصحهم ولما يرعوِوا، فلما رجع موسى قال له: ما منعك إذ رأيتهم ضلّوا ألا تتبعن؟ قال: يا ابن أم لا تأخذ بلحيتي ولا برأسي، إني خشيت أن تقول فرّقت بين بني إسرائيل ولم ترقب قولي.</p><p style="margin:0;font-size:13px;color:#94a3b8">طه 90-94 · الأعراف 142</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">ذو الكفل عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">من الصابرين</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: الأنبياء، ص</p><h3 style="font-size:16px;margin:16px 0 6px">ما أثبته القرآن</h3><p style="margin:0 0 8px;line-height:2">ذكره الله في جملة أنبيائه فقال: وإسماعيل وإدريس وذا الكفل كلٌّ من الصابرين، وأدخلهم في رحمته إنهم من الصالحين. وقال: واذكر إسماعيل واليسع وذا الكفل وكلٌّ من الأخيار.</p><p style="margin:0;font-size:13px;color:#94a3b8">الأنبياء 85-86 · ص 48</p><h3 style="font-size:16px;margin:16px 0 6px">ما لا يثبت</h3><p style="margin:0 0 8px;line-height:2">القرآن لا يذكر لذي الكفل قصة ولا قوماً أُرسل إليهم، ولم يثبت في السنة الصحيحة تفصيل خبره. وما يُروى من أنه كفل لنبيّ قومه بالصيام والقيام والقضاء، أو أنه كفل سبعين نبياً، أو أنه ليس نبياً بل رجل صالح — كلها أقوال متعارضة، والأرجح أنه نبي لذكره في سلك الأنبياء.</p><p style="margin:0;font-size:13px;color:#94a3b8">—</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">داود عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">خليفة الله في الأرض</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: البقرة، الأنبياء، سبأ، ص</p><h3 style="font-size:16px;margin:16px 0 6px">من الراعي إلى الملك</h3><p style="margin:0 0 8px;line-height:2">كان داود شاباً في جيش طالوت حين برز جالوت، فقتله داود بإذن الله، وآتاه الله الملك والحكمة وعلّمه مما يشاء. وقال الله: يا داود إنا جعلناك خليفة في الأرض فاحكم بين الناس بالحق ولا تتبع الهوى فيضلك عن سبيل الله.</p><p style="margin:0;font-size:13px;color:#94a3b8">البقرة 246-251 · ص 26</p><h3 style="font-size:16px;margin:16px 0 6px">الزبور والتسبيح</h3><p style="margin:0 0 8px;line-height:2">آتى الله داود الزبور، وسخّر معه الجبال يسبّحن بالعشي والإشراق، والطير محشورة، وألان له الحديد، وعلّمه صنعة اللبوس لتحصين الناس من بأسهم. وقال: وآتيناه الحكمة وفصل الخطاب.</p><p style="margin:0;font-size:13px;color:#94a3b8">النساء 163 · الإسراء 55 · ص 18-20 · الأنبياء 80 · سبأ 10-11</p><h3 style="font-size:16px;margin:16px 0 6px">الخصمان والاستغفار</h3><p style="margin:0 0 8px;line-height:2">تسلّق خصمان المحراب على داود ففزع منهم، فقالوا: لا تخف، خصمان بغى بعضنا على بعض فاحكم بيننا بالحق. فحكم لهما، ثم فطن أنما فُتن، فاستغفر ربه وخرّ راكعاً وأناب، فغفر الله له وجعله من المقربين. وأُمر ألا يتبع الهوى.</p><p style="margin:0;font-size:13px;color:#94a3b8">ص 21-26</p><h3 style="font-size:16px;margin:16px 0 6px">داود وسليمان في الحرث</h3><p style="margin:0 0 8px;line-height:2">قصة الحرث الذي نفشت فيه غنم القوم وحكم داود فيه، ثم حكم سليمان حكم أعدل، قال الله: وكلاًّ آتينا حكماً وعلماً. وهي أول ما يظهر من تفريق الله بين الأب وابنه في الحكم مع ثناء على الاثنين.</p><p style="margin:0;font-size:13px;color:#94a3b8">الأنبياء 78-79</p><h3 style="font-size:16px;margin:16px 0 6px">ما لم يثبت</h3><p style="margin:0 0 8px;line-height:2">قصة أوريا وزوجته المشهورة في كتب التفسير لا تثبت، والقرآن إنما ذكر خصمين تسوّرا المحراب، والاستغفار بعد الحكم. وزبور داود الموجود اليوم ليس هو الزبور الذي أُنزل عليه.</p><p style="margin:0;font-size:13px;color:#94a3b8">—</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">سليمان عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">النبي الملك</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: البقرة، النمل، سبأ، الأنبياء، ص</p><h3 style="font-size:16px;margin:16px 0 6px">الوارث والعلم</h3><p style="margin:0 0 8px;line-height:2">ورث سليمان داود في النبوة والملك، وقال: يا أيها الناس عُلّمنا منطق الطير وأوتينا من كل شيء إن هذا لهو الفضل المبين. وسخّر الله له الريح تجري بأمره، والجن يعملون له محاريب وتماثيل وجفاناً كالجواب وقدوراً راسيات.</p><p style="margin:0;font-size:13px;color:#94a3b8">النمل 15-16 · سبأ 12-13 · الأنبياء 81</p><h3 style="font-size:16px;margin:16px 0 6px">النملة والهدهد</h3><p style="margin:0 0 8px;line-height:2">مرّ بجنوده على وادي النمل فقالت نملة: يا أيها النمل ادخلوا مساكنكم لا يحطمنّكم سليمان وجنوده وهم لا يشعرون، فتبسم ضاحكاً من قولها وقال: رب أوزعني أن أشكر نعمتك. ثم تفقّد الطير ففقد الهدهد، فجاءه بخبر ملكة سبأ وقومها يسجدون للشمس، فأرسل إليهم كتاباً، ثم أراد أن يأتوه بعرشها قبل أن يرتدّ إليه طرفه.</p><p style="margin:0;font-size:13px;color:#94a3b8">النمل 17-44</p><h3 style="font-size:16px;margin:16px 0 6px">تصحيح مهم في شأنه</h3><p style="margin:0 0 8px;line-height:2">نفى الله عن سليمان السحر: وما كفر سليمان ولكن الشياطين كفروا يعلّمون الناس السحر. فما يُنسب إليه من سحر وخاتم ومكنة غيب فهو باطل، والقرآن يقرر أنه نبي مطيع لله.</p><p style="margin:0;font-size:13px;color:#94a3b8">البقرة 102</p><h3 style="font-size:16px;margin:16px 0 6px">الموت والدرس</h3><p style="margin:0 0 8px;line-height:2">لما قضى الله عليه الموت لم يدلّهم على موته إلا دابة الأرض تأكل منسأته، فلما خرّ تبيّنت الجن أن لو كانوا يعلمون الغيب ما لبثوا في العذاب المهين. وهذا يهدم كل دعوى معرفة للغيب بغير الله.</p><p style="margin:0;font-size:13px;color:#94a3b8">سبأ 14</p><h3 style="font-size:16px;margin:16px 0 6px">ما لم يثبت</h3><p style="margin:0 0 8px;line-height:2">اسم ملكة سبأ، وقصة الخاتم، وبساط الريح، والحديث مع الوادي بلغة الطير على التفصيل الشعبي — لا تثبت. واسم الهدهد والنملة غير مذكور في القرآن.</p><p style="margin:0;font-size:13px;color:#94a3b8">—</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">إلياس عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">رسول إلى بني إسرائيل</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: الأنعام، الصافات</p><h3 style="font-size:16px;margin:16px 0 6px">دعوته</h3><p style="margin:0 0 8px;line-height:2">قال الله: وإن إلياس لمن المرسلين، إذ قال لقومه: ألا تتقون، أتدعون بعلاً وتذرون أحسن الخالقين، الله ربكم ورب آبائكم الأولين. فكذّبوه فإنهم لمحضرون إلا عباد الله المخلصين، وسلام على إل ياسين.</p><p style="margin:0;font-size:13px;color:#94a3b8">الصافات 123-132</p><h3 style="font-size:16px;margin:16px 0 6px">ما لم يثبت</h3><p style="margin:0 0 8px;line-height:2">القرآن لا يذكر نسب إلياس ولا زمانه ولا مكانه ولا نهاية أمره. وما يُروى من أنه إلياس بن ياسين، أو أنه الخضر، أو أنه إدريس، أو تفاصيل مواجهته لملك بني إسرائيل — أقوال لا تثبت ولا يُبنى عليها شيء.</p><p style="margin:0;font-size:13px;color:#94a3b8">—</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">اليسع عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">من الأخيار</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: الأنعام، ص</p><h3 style="font-size:16px;margin:16px 0 6px">ما أثبته القرآن</h3><p style="margin:0 0 8px;line-height:2">ذكره الله في جملة من فضّلهم على العالمين: وإسماعيل واليسع ويونس ولوطاً وكلاًّ فضلنا على العالمين. وقال: واذكر إسماعيل واليسع وذا الكفل وكلٌّ من الأخيار.</p><p style="margin:0;font-size:13px;color:#94a3b8">الأنعام 86 · ص 48</p><h3 style="font-size:16px;margin:16px 0 6px">ما لا يثبت</h3><p style="margin:0 0 8px;line-height:2">لم يذكر القرآن لليسع قصة ولا قوماً، ولم يثبت في الصحيح تفصيل خبره. وما يُروى من أنه استخلف إلياس، أو قصصه مع بني إسرائيل، روايات لا تُبنى عليها عقيدة ولا قصة.</p><p style="margin:0;font-size:13px;color:#94a3b8">—</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">يونس عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">ذو النون</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: يونس، الأنبياء، الصافات، القلم</p><h3 style="font-size:16px;margin:16px 0 6px">إلى نينوى</h3><p style="margin:0 0 8px;line-height:2">أرسل الله يونس إلى أهل نينوى، وهم مئة ألف أو يزيدون، فدعاهم فكذّبوه، فخرج من بينهم مغاضباً قبل أن يؤذن له، وظنّ أن لن نقدر عليه.</p><p style="margin:0;font-size:13px;color:#94a3b8">الصافات 139-148 · الأنبياء 87</p><h3 style="font-size:16px;margin:16px 0 6px">في بطن الحوت</h3><p style="margin:0 0 8px;line-height:2">ركب سفينة فساهم فكان من المدحضين، فالتقمه الحوت وهو مليم. فنادى في الظلمات: لا إله إلا أنت سبحانك إني كنت من الظالمين، فاستجاب الله له ونجّاه من الغم، وكذلك ينجي المؤمنين. وقال: فلولا أنه كان من المسبحين للبث في بطنه إلى يوم يبعثون.</p><p style="margin:0;font-size:13px;color:#94a3b8">الصافات 139-144 · الأنبياء 87-88</p><h3 style="font-size:16px;margin:16px 0 6px">العودة والنجاة</h3><p style="margin:0 0 8px;line-height:2">نبذه الله بالعراء وهو سقيم، وأنبت عليه شجرة من يقطين، وأرسله إلى مئة ألف أو يزيدون فآمنوا فمتّعهم الله إلى حين. وذكر الله أن قوم يونس هم القوم الوحيدون الذين نفعهم إيمانهم بعد رؤية العذاب: فلولا كانت قرية آمنت فنفعها إيمانها إلا قوم يونس.</p><p style="margin:0;font-size:13px;color:#94a3b8">الصافات 145-148 · يونس 98 · القلم 48-50</p><h3 style="font-size:16px;margin:16px 0 6px">ما لم يثبت</h3><p style="margin:0 0 8px;line-height:2">اسم الحوت، ومدة مكوثه في بطنه، وأسماء أهل نينوى، والتسبيح المنسوب إليه بصيغة معينة لم تُثبت — لا نذكرها كحقيقة. والقرآن يعطي الدرس: الصبر على الدعوة وعدم استعجال النتيجة.</p><p style="margin:0;font-size:13px;color:#94a3b8">—</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">زكريا عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">داعي الذرية الطيبة</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: آل عمران، مريم، الأنبياء</p><h3 style="font-size:16px;margin:16px 0 6px">النداء الخفي</h3><p style="margin:0 0 8px;line-height:2">قال الله: ذكر رحمت ربك عبده زكريا، إذ نادى ربه نداءً خفياً. قال: رب إني وهن العظم مني واشتعل الرأس شيباً ولم أكن بدعائك رب شقياً، وإني خفت الموالي من ورائي وكانت امرأتي عاقراً فهب لي من لدنك ولياً يرثني ويرث من آل يعقوب واجعله رب رضياً.</p><p style="margin:0;font-size:13px;color:#94a3b8">مريم 2-6</p><h3 style="font-size:16px;margin:16px 0 6px">البشرى</h3><p style="margin:0 0 8px;line-height:2">نادته الملائكة وهو قائم يصلي في المحراب: إنا نبشرك بغلام اسمه يحيى لم نجعل له من قبل سمياً. فتعجب كيف يكون له غلام وقد بلغ الكبر وامرأته عاقر، فقيل: كذلك الله يفعل ما يشاء. وطلب آية، فقيل: آيتك ألا تكلم الناس ثلاث ليال سوياً.</p><p style="margin:0;font-size:13px;color:#94a3b8">آل عمران 38-41 · مريم 7-11</p><h3 style="font-size:16px;margin:16px 0 6px">كفالة مريم</h3><p style="margin:0 0 8px;line-height:2">كان زكريا كافل مريم، كلما دخل عليها المحراب وجد عندها رزقاً، فسألها: أنى لك هذا؟ قالت: هو من عند الله، إن الله يرزق من يشاء بغير حساب. وهناك دعا زكريا دعاءه المشهور: رب هب لي من لدنك ذرية طيبة إنك سميع الدعاء.</p><p style="margin:0;font-size:13px;color:#94a3b8">آل عمران 37-38</p><h3 style="font-size:16px;margin:16px 0 6px">ثناء الله عليه</h3><p style="margin:0 0 8px;line-height:2">قال الله في وصفه ومن معه: إنهم كانوا يسارعون في الخيرات ويدعوننا رغباً ورهباً وكانوا لنا خاشعين. وهذا وصف يجمعه مع يحيى وعيسى وإلياس في سلك المخلصين.</p><p style="margin:0;font-size:13px;color:#94a3b8">الأنبياء 90</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">يحيى عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">المبارك في مولده</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: آل عمران، مريم، الأنبياء</p><h3 style="font-size:16px;margin:16px 0 6px">من أول يوم</h3><p style="margin:0 0 8px;line-height:2">بُشّر به أبوه على الكبر، وقال الله فيه: يا يحيى خذ الكتاب بقوة وآتيناه الحكم صبياً، وحناناً من لدنا وزكاة وكان تقياً، وبراً بوالديه ولم يكن جباراً عصياً. وسلام عليه يوم ولد ويوم يموت ويوم يبعث حياً.</p><p style="margin:0;font-size:13px;color:#94a3b8">مريم 12-15</p><h3 style="font-size:16px;margin:16px 0 6px">شهادته وسيداً وحصوراً</h3><p style="margin:0 0 8px;line-height:2">قالت الملائكة في البشارة: إن الله يبشرك بيحيى مصدقاً بكلمة من الله وسيداً وحصوراً ونبياً من الصالحين. فهو مصدق بعيسى، ولم يجعل الله له من قبل سمياً، أي لم يُسمَّ أحد قبله بهذا الاسم.</p><p style="margin:0;font-size:13px;color:#94a3b8">آل عمران 39 · مريم 7</p><h3 style="font-size:16px;margin:16px 0 6px">ما لم يثبت</h3><p style="margin:0 0 8px;line-height:2">قصة قتله ودمه في محرابه، وما نسب إليه من حديث، لا يثبت شيء من ذلك في القرآن ولا في الصحيحين. فلا ننقله هنا.</p><p style="margin:0;font-size:13px;color:#94a3b8">—</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">عيسى عليه السلام</h2><p style="margin:0 0 6px;color:#94a3b8">المسيح ابن مريم</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: آل عمران، مريم، النساء، المائدة، الصف</p><h3 style="font-size:16px;margin:16px 0 6px">المولد المعجز</h3><p style="margin:0 0 8px;line-height:2">بشّرت الملائكة مريم بكلمة من الله اسمه المسيح عيسى ابن مريم، وجيهاً في الدنيا والآخرة ومن المقربين. فحملت به دون أب، وولدته في مكان قصيّ، فجاءت به قومها تحمله، فأشارت إليه، فتكلم في المهد: إني عبد الله آتاني الكتاب وجعلني نبياً، وجعلني مباركاً أين ما كنت، وأوصاني بالصلاة والزكاة ما دمت حياً.</p><p style="margin:0;font-size:13px;color:#94a3b8">آل عمران 45-47 · مريم 16-33</p><h3 style="font-size:16px;margin:16px 0 6px">معجزاته</h3><p style="margin:0 0 8px;line-height:2">أيّده الله بالبينات وروح القدس، فكان يخلق من الطين كهيئة الطير فينفخ فيه فيكون طيراً بإذن الله، ويبرئ الأكمه والأبرص، ويحيي الموتى بإذن الله، وأنزل عليه الإنجيل، وجعله مصدقاً لما بين يديه من التوراة ومبشراً برسول يأتي من بعده اسمه أحمد.</p><p style="margin:0;font-size:13px;color:#94a3b8">آل عمران 49-50 · المائدة 110 · الصف 6</p><h3 style="font-size:16px;margin:16px 0 6px">الرفع لا الصلب</h3><p style="margin:0 0 8px;line-height:2">قرر القرآن أن الذين كفروا لم يقتلوه ولم يصلبوه، ولكن شُبّه لهم، وأن الله رفعه إليه. وأنه سينزل ويُصدّق بما جاء به محمد ﷺ، وقد ثبت في الصحيحين خبر نزوله في آخر الزمان، وأنه يحكم بكتاب الله.</p><p style="margin:0;font-size:13px;color:#94a3b8">النساء 157-158 · آل عمران 55 · صحيح البخاري ومسلم</p><h3 style="font-size:16px;margin:16px 0 6px">نفي التأليه</h3><p style="margin:0 0 8px;line-height:2">شدّد القرآن في نفي ألوهيته: ما المسيح ابن مريم إلا رسول قد خلت من قبله الرسل وأمه صديقة كانا يأكلان الطعام. وقال: لقد كفر الذين قالوا إن الله هو المسيح ابن مريم. وقال عيسى نفسه: ما قلت لهم إلا ما أمرتني به أن اعبدوا الله ربي وربكم.</p><p style="margin:0;font-size:13px;color:#94a3b8">المائدة 72-75, 116-117</p><h3 style="font-size:16px;margin:16px 0 6px">الحواريون والمائدة</h3><p style="margin:0 0 8px;line-height:2">سأل الحواريون أن ينزل عليهم مائدة من السماء لتكون عيداً لأولهم وآخرهم، فقال عيسى: اتقوا الله إن كنتم مؤمنين، ثم دعا: ربنا أنزل علينا مائدة من السماء تكون لنا عيداً لأولنا وآخرنا وآية منك وارزقنا وأنت خير الرازقين. وقد قال الحواريون: نحن أنصار الله.</p><p style="margin:0;font-size:13px;color:#94a3b8">المائدة 111-115 · آل عمران 52-54</p><h3 style="font-size:16px;margin:16px 0 6px">ما لم يثبت</h3><p style="margin:0 0 8px;line-height:2">تفاصيل الميلاد الواردة في الأناجيل من مجيء المجوس والرعاة وتاريخ محدد لا يثبت، وكذلك تفاصيل حواره مع الصبيان أو معجزات لم تُذكر. نكتفي بما في القرآن والسنة الصحيحة.</p><p style="margin:0;font-size:13px;color:#94a3b8">—</p></article><article style="margin:0 0 30px"><h2 style="font-size:20px;margin:0 0 4px">محمد ﷺ</h2><p style="margin:0 0 6px;color:#94a3b8">خاتم النبيين</p><p style="margin:0 0 10px;font-size:13px;color:#94a3b8">ذُكر في: الضحى، العلق، المدثر، المزمل، الأحزاب، الفتح، النصر</p><h3 style="font-size:16px;margin:16px 0 6px">اليتيم الذي اصطفاه الله</h3><p style="margin:0 0 8px;line-height:2">وُلد ﷺ بمكة يتيماً، مات أبوه قبل ولادته وأمه وهو صغير، فنشأ في كنف جده ثم عمه، وعُرف بين قريش بالصادق الأمين قبل النبوة. قال الله: ألم يجدك يتيماً فآوى، ووجدك ضالاً فهدى، ووجدك عائلاً فأغنى. وقال: وإنك لعلى خلق عظيم.</p><p style="margin:0;font-size:13px;color:#94a3b8">الضحى 6-8 · القلم 4</p><h3 style="font-size:16px;margin:16px 0 6px">بدء الوحي</h3><p style="margin:0 0 8px;line-height:2">نزل عليه الوحي في غار حراء وهو ابن أربعين سنة، بأول سورة العلق: اقرأ باسم ربك الذي خلق. ثم أمره الله بالقيام: يا أيها المدثر قم فأنذر، وربك فكبّر. فدعا في مكة سراً ثلاث سنوات ثم أُمر بالجهر: فاصدع بما تؤمر وأعرض عن المشركين.</p><p style="margin:0;font-size:13px;color:#94a3b8">العلق 1-5 · المدثر 1-7 · المزمل 1-10 · الحجر 94</p><h3 style="font-size:16px;margin:16px 0 6px">الثبات في مكة</h3><p style="margin:0 0 8px;line-height:2">لقي من قومه أشد الأذى: تكذيباً وسخرية وحصاراً في شعب أبي طالب ومقاطعة، وفقد زوجته خديجة وعمه أبا طالب في عام واحد. وأُسري به إلى المسجد الأقصى ثم عُرج به إلى السماء، فرأى من آيات ربه الكبرى.</p><p style="margin:0;font-size:13px;color:#94a3b8">الإسراء 1 · النجم 1-18 · الأنفال 30</p><h3 style="font-size:16px;margin:16px 0 6px">الهجرة والدولة</h3><p style="margin:0 0 8px;line-height:2">هاجر إلى المدينة بعد سنين الدعوة، ووقف به الأمر عند غار ثور فقال لصاحبه: لا تحزن إن الله معنا. وأسّس في المدينة مجتمع الإيمان، وقاتل المشركين في بدر وأحد والخندق، وصالحهم في الحديبية، ثم فتح الله عليه مكة بعد أن أخرجوه منها، فدخلها متواضعاً تاركاً الانتقام.</p><p style="margin:0;font-size:13px;color:#94a3b8">التوبة 40 · آل عمران 123, 152 · الأحزاب 9-25 · الفتح 1, 27-29</p><h3 style="font-size:16px;margin:16px 0 6px">الرسالة الجامعة</h3><p style="margin:0 0 8px;line-height:2">بعثه الله رحمة للعالمين، وخاتماً للنبيين، وجعل دينه هو الإسلام الذي ارتضاه للناس، وأتم به النعمة وأكمل الدين: اليوم أكملت لكم دينكم وأتممت عليكم نعمتي ورضيت لكم الإسلام ديناً. وأمره بالبلاغ والشهادة على الناس.</p><p style="margin:0;font-size:13px;color:#94a3b8">الأنبياء 107 · الأحزاب 40 · المائدة 3 · المائدة 67</p><h3 style="font-size:16px;margin:16px 0 6px">ما لم يثبت</h3><p style="margin:0 0 8px;line-height:2">ما يُروى في السيرة الشعبية من تفاصيل مبالغ فيها عن مولده ومعجزاته، أو عن أسماء أصحابه ومواقفهم بلا سند، لا يُبنى عليه. الثابت ما في القرآن والسنة الصحيحة وكتب السيرة المعتمدة التي التزمت النقد.</p><p style="margin:0;font-size:13px;color:#94a3b8">—</p></article>
+<nav aria-label="بقية الأقسام" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:14px">
+<a href="/quran/">القرآن الكريم</a><a href="/azkar/">الأذكار</a><a href="/names/">أسماء الله الحسنى</a><a href="/about/">عن موقع الهُدى</a>
+<a href="/">الرئيسية</a>
+</nav>
+</main>
+<nav aria-label="صفحات الموقع" style="max-width:900px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:14px">
+<a href="/quran/">القرآن الكريم</a>
+<a href="/azkar/">الأذكار</a>
+<a href="/stories/">قصص الأنبياء</a>
+<a href="/names/">أسماء الله الحسنى</a>
+<a href="/about/">عن الموقع</a>
+<a href="/contact/">اتصل بنا</a>
+<a href="/privacy/">الخصوصية</a>
+<a href="/terms/">الشروط</a>
+<a href="/">الرئيسية</a>
+</nav>
+</body>
+</html>

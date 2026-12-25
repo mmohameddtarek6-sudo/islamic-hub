@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<meta name="msvalidate.01" content="26F5E6598DFF72541A5C65EF25012595" />
     <meta name="google-site-verification" content="1DcZ-P-_nCO1u56VagdYY5FkuVUrt_0YisIvSMmm0Ls" />
     <meta name="google-site-verification" content="z-q2dG0T8ZQiRyubfCskUYHo9SyzqIWDgsHi1yDG0RE" />
     <meta charset="UTF-8">
@@ -550,9 +551,9 @@
                     <option value="nasai">سنن النسائي</option>
                     <option value="ibnmajah">سنن ابن ماجه</option>
                 </select>
-                <button onclick="loadHadithBook()">📥 تحميل</button>
+                <button id="hadith-load" onclick="loadHadithBook()">📥 تحميل</button>
             </div>
-            <div id="hadith-container" class="scroll"><p>اختر الكتاب ثم اضغط «تحميل». كل كتاب يُحمَّل مرة واحدة فقط (عدة ميجابايت).</p></div>
+            <div id="hadith-container" class="scroll"><p class="hadith-note">اختر كتابًا من القائمة ثم اضغط «تحميل». يُحمَّل كل كتاب مرة واحدة فقط (عدة ميجابايت)، ويبقى محفوظًا في هذا المتصفح بعد ذلك.</p></div>
             <div class="pagination" id="hadith-pagination"></div>
         </section>
 
@@ -886,8 +887,10 @@ function hadithNote(book) {
 async function loadHadithBook() {
     const b = document.getElementById('hadith-book').value;
     const box = document.getElementById('hadith-container');
+    const btn = document.getElementById('hadith-load');
     if (hadithCache[b]) { hadithData = hadithCache[b]; currentHadithPage = 0; displayHadithPage(0); return; }
-    box.innerHTML = '<p>⏳ جاري تحميل ' + HADITH_BOOKS[b].name + ' (عدة ميجابايت، تُحمّل مرة واحدة)...</p>';
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري التحميل...'; }
+    box.innerHTML = '<p class="hadith-note">⏳ جاري تحميل ' + HADITH_BOOKS[b].name + ' (عدة ميجابايت، تُحمّل مرة واحدة فقط)...</p>';
     try {
         const d = await fetchJSON('https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-' + b + '.json');
         const all = d.hadiths || [];
@@ -897,7 +900,9 @@ async function loadHadithBook() {
         displayHadithPage(0);
         showNotification('✅ ' + hadithData.length + ' حديثاً — ' + (all.length - hadithData.length) + ' بلا نص تم استثناؤها');
     } catch (e) {
-        box.innerHTML = '<p>❌ تعذّر تحميل الكتاب. تحقق من الاتصال ثم أعد المحاولة.</p>';
+        box.innerHTML = '<p class="hadith-note">❌ تعذّر تحميل الكتاب. تحقق من الاتصال ثم اضغط «تحميل» مرة أخرى.</p>';
+    } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '📥 تحميل'; }
     }
 }
 
@@ -956,6 +961,11 @@ const TZ_METHOD = {
     'Asia/Kolkata': 1, 'Asia/Dhaka': 1, 'Asia/Kabul': 1, 'Asia/Istanbul': 13,
     'Asia/Singapore': 11, 'Asia/Kuala_Lumpur': 11
 };
+// A visitor with no saved city and no location permission still sees real
+// times: these are one named city's, said out loud as the default, with the
+// change button right there. Nothing here tries to work out where they are.
+const DEFAULT_CITY = { label: 'القاهرة', lat: 30.0444, lon: 31.2357 };
+
 const PRESET_CITIES = [
     { label: 'الإسكندرية', lat: 31.2001, lon: 29.9187 },
     { label: 'القاهرة', lat: 30.0444, lon: 31.2357 },
@@ -995,7 +1005,7 @@ function prayerStatus(msg) {
 }
 function renderPlace() {
     const el = document.getElementById('place-label');
-    if (el) el.textContent = place ? '📍 ' + place.label : '';
+    if (el) el.textContent = place ? '📍 ' + place.label + (place.isDefault ? ' (افتراضيًا)' : '') : '';
     const btn = document.getElementById('place-change');
     if (btn) btn.style.display = place ? 'inline-flex' : 'none';
 }
@@ -1030,8 +1040,16 @@ function initPrayer() {
         calcQibla();
         return;
     }
+    // No saved city: show a real city's times at once, marked as the default,
+    // and let the location request refine it in the background. A visitor who
+    // refuses permission keeps a working prayer card instead of a prompt.
+    place = { label: DEFAULT_CITY.label, lat: DEFAULT_CITY.lat, lon: DEFAULT_CITY.lon, isDefault: true };
+    renderPlace();
+    prayerStatus('المواقيت معروضة لمدينة ' + DEFAULT_CITY.label + ' افتراضيًا. اضغط «تغيير المدينة» لاختيار مدينتك.');
+    loadPT();
+    calcQibla();
     if (navigator.geolocation) requestGeo();
-    else showCityPrompt('جهازك لا يوفّر تحديد موقع. اختر مدينتك:');
+    else prayerStatus('المواقيت معروضة لمدينة ' + DEFAULT_CITY.label + ' افتراضيًا. اضغط «تغيير المدينة» لاختيار مدينتك.');
 }
 
 function requestGeo() {
@@ -1049,10 +1067,13 @@ function requestGeo() {
             calcQibla();
         }, function () {
             done();
-            place = null;
-            clearTimes();
-            prayerStatus('');
-            showCityPrompt('تعذّر تحديد موقعك. اختر مدينتك لعرض مواقيتها:');
+            // Permission refused or the fix failed: keep the default city's
+            // times, say which city they are, and leave the change button.
+            place = { label: DEFAULT_CITY.label, lat: DEFAULT_CITY.lat, lon: DEFAULT_CITY.lon, isDefault: true };
+            renderPlace();
+            prayerStatus('لم نستخدم موقعك. المواقيت معروضة لمدينة ' + DEFAULT_CITY.label + ' افتراضيًا.');
+            loadPT();
+            calcQibla();
         }, { timeout: 12000, maximumAge: 600000 });
     } catch (e) {
         done();
@@ -1757,5 +1778,23 @@ loadAzkar('morning');
 loadNames();
 showNotification('🕌 مرحباً بك في تطبيق الهُدى - كل المحتوى جاهز');
 </script>
+<script>(function(){try{var k='pv:'+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u='https://site-metrics.mmohameddtarek6.workers.dev/hit';var b=new Blob([JSON.stringify({s:'alhuda',p:location.pathname})],{type:'text/plain'});if(navigator.sendBeacon){navigator.sendBeacon(u,b)}else{fetch(u,{method:'POST',body:b,keepalive:true})}}catch(e){}})();</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "268035a4550c4609bcbb67907503b22d"}'></script><!-- End Cloudflare Web Analytics --><nav id="hub-section-pages" aria-label="صفحات الأقسام" style="max-width:900px;margin:0 auto;padding:20px 16px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:14px">
+<a href="/quran/">القرآن الكريم</a>
+<a href="/azkar/">الأذكار</a>
+<a href="/stories/">قصص الأنبياء</a>
+<a href="/names/">أسماء الله الحسنى</a>
+<a href="/about/">عن الموقع</a>
+</nav>
+<nav aria-label="صفحات الموقع" style="max-width:900px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:14px">
+<a href="/quran/">القرآن الكريم</a>
+<a href="/azkar/">الأذكار</a>
+<a href="/stories/">قصص الأنبياء</a>
+<a href="/names/">أسماء الله الحسنى</a>
+<a href="/about/">عن الموقع</a>
+<a href="/contact/">اتصل بنا</a>
+<a href="/privacy/">الخصوصية</a>
+<a href="/terms/">الشروط</a>
+<a href="/">الرئيسية</a>
+</nav>
 </body>
 </html>

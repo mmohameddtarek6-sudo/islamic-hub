@@ -2,3 +2,25 @@ User-agent: *
 Allow: /
 
 Sitemap: https://islamic-hub.pages.dev/sitemap.xml
+
+# Search engines and AI assistants are welcome.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
