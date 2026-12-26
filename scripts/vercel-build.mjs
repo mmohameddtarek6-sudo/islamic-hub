@@ -131,14 +131,20 @@ if (!existsSync(robotsPath)) {
   console.log(`vercel-build: ${pages} pages self-canonical on ${TARGET}`);
 }
 
-// The analytics beacon reports to a Cloudflare Web Analytics entry. If this host has
-// its own entry, its token goes in here; without one, the pages.dev entry would count
-// both hosts together, so the build says so instead of hiding it.
+// The analytics beacon reports to a Cloudflare Web Analytics entry. Each host has its
+// own entry, so the token must match the host: a shared token merges the two hosts into
+// one counter line, which is the thing this split exists to prevent.
 {
   const PAGES_CF_TOKEN = '268035a4550c4609bcbb67907503b22d';
-  const CF_TOKEN = process.env.CF_BEACON_TOKEN || '';
+  const CF_TOKEN_BY_HOST = {
+    'https://islamic-hub-chi.vercel.app': '753240694a644570b2c8011c21a10db4',
+  };
+  const CF_TOKEN = process.env.CF_BEACON_TOKEN || CF_TOKEN_BY_HOST[TARGET] || '';
   if (!CF_TOKEN) {
-    console.warn('vercel-build: CF_BEACON_TOKEN not set; the beacon keeps the pages.dev token and both hosts count into one entry');
+    console.warn(`vercel-build: no Cloudflare beacon token known for ${TARGET}; the beacon keeps the pages.dev token and both hosts count into one entry`);
+  } else if (CF_TOKEN === PAGES_CF_TOKEN) {
+    console.error('vercel-build: the pages.dev beacon token was given for this host; that merges the two counters');
+    process.exit(1);
   } else {
     let swapped = 0;
     const walk = async (dir) => {
