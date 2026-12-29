@@ -1,0 +1,3 @@
+# Google HTML-file verification must be a direct 200 at the exact URL.
+# Cloudflare Pages otherwise 308-redirects .html to the extensionless path.
+/googlec473ce65e5037f9b.html  /googlec473ce65e5037f9b  200

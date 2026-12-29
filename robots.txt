@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://islamic-hub.pages.dev/sitemap.xml
+Sitemap: https://islamic-hub-chi.vercel.app/sitemap.xml
 
 # Search engines and AI assistants are welcome.
 User-agent: GPTBot
