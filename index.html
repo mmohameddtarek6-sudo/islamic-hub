@@ -408,6 +408,19 @@
     .faq-list{margin:0;padding:0}
 .faq-list dt{margin:14px 0 4px;font-size:15px}
 .faq-list dd{margin:0;color:var(--muted);line-height:1.9}
+
+        /* خطة الختمة: تقدم القراءة محسوب من أقصى آية وصل إليها القارئ في كل سورة */
+        .khatmah-panel { border: 1px solid var(--line); background: var(--surface-2); border-radius: 14px; padding: 12px 14px; margin: 10px 0 14px; }
+        .khatmah-top { display: flex; align-items: center; justify-content: space-between; font-size: .95rem; margin-bottom: 8px; }
+        .khatmah-top strong { color: var(--text); font-weight: 700; }
+        #khatmah-pct { font-variant-numeric: tabular-nums; color: var(--primary); font-weight: 700; }
+        .khatmah-bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+        #khatmah-fill { height: 100%; width: 0; background: var(--gold-gradient); border-radius: 99px; transition: width .4s ease; }
+        .khatmah-meta { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); margin-top: 8px; }
+        .khatmah-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+        .khatmah-actions button { font-size: .85rem; padding: 6px 12px; }
+        .khatmah-actions button:disabled { opacity: .45; cursor: default; }
+        .ayah-last { background: rgba(184,135,59,.16); border-radius: 6px; }
 </style>
 <!-- installable app: add these four lines inside <head> -->
 <link rel="canonical" href="https://islamic-hub-chi.vercel.app/">
@@ -529,6 +542,15 @@
                 <button onclick="enableBackgroundAudio()" style="background: var(--secondary); color:#000;">🔊 تشغيل بالخلفية</button>
             </div>
             <div id="quran-status" class="quran-status"></div>
+            <div id="khatmah-panel" class="khatmah-panel">
+                <div class="khatmah-top"><strong>خطة الختمة</strong><span id="khatmah-pct">0%</span></div>
+                <div class="khatmah-bar"><div id="khatmah-fill"></div></div>
+                <div class="khatmah-meta"><span id="khatmah-count"></span><span id="khatmah-where"></span></div>
+                <div class="khatmah-actions">
+                    <button id="khatmah-resume" type="button" onclick="resumeReading()">↩️ متابعة القراءة</button>
+                    <button id="khatmah-reset" type="button" onclick="resetKhatmah()">🔄 ختمة جديدة</button>
+                </div>
+            </div>
             <div id="quran-display" class="scroll"><p style="text-align:center;">اختر سورة لبدء التلاوة التلقائية...</p></div>
             <div class="player">
                 <audio id="quran-audio" controls style="flex:1;"></audio>
@@ -806,6 +828,8 @@ function loadSurah() {
         return;
     }
     box.innerHTML = renderSurah(n);
+    if (window.observeAyahs) window.observeAyahs();
+    if (window.markRead) window.markRead(n, 1);
     if (quranPlaylist.length > 0) { currentAyahIndex = 0; playFromPlaylist(0); }
 }
 
@@ -1796,5 +1820,92 @@ showNotification('🕌 مرحباً بك في تطبيق الهُدى - كل ا�
 <a href="/terms/">الشروط</a>
 <a href="/">الرئيسية</a>
 </nav>
+<script>
+/* خطة الختمة وحفظ موضع القراءة — يعمل محلياً في المتصفح، بلا حساب ولا إرسال */
+(function () {
+    var TOTAL = 6236;
+    var KEY = 'hudaKhatmah';
+    var POS = 'hudaPos';
+    function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+    function save(m) { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) {} }
+    function total(m) { var t = 0; for (var k in m) { if (Object.prototype.hasOwnProperty.call(m, k)) t += Number(m[k]) || 0; } return t; }
+    function pos() { try { return JSON.parse(localStorage.getItem(POS) || 'null'); } catch (e) { return null; } }
+
+    function render() {
+        var fill = document.getElementById('khatmah-fill');
+        if (!fill) return;
+        var done = Math.min(total(load()), TOTAL);
+        var pct = Math.round((done / TOTAL) * 1000) / 10;
+        fill.style.width = pct + '%';
+        document.getElementById('khatmah-pct').textContent = pct + '%';
+        document.getElementById('khatmah-count').textContent = done.toLocaleString('ar-EG') + ' من ' + TOTAL.toLocaleString('ar-EG') + ' آية';
+        var p = pos();
+        var where = document.getElementById('khatmah-where');
+        var resume = document.getElementById('khatmah-resume');
+        var names = (typeof SURAH_NAMES !== 'undefined') ? SURAH_NAMES : null;
+        if (p && names && names[p.s - 1]) {
+            where.textContent = 'آخر موضع: ' + names[p.s - 1] + ' — الآية ' + p.a;
+            resume.disabled = false;
+        } else {
+            where.textContent = '';
+            resume.disabled = true;
+        }
+    }
+
+    window.markRead = function (surah, ayah) {
+        var m = load();
+        if (!m[surah] || m[surah] < ayah) { m[surah] = ayah; save(m); }
+        try { localStorage.setItem(POS, JSON.stringify({ s: surah, a: ayah })); } catch (e) {}
+        render();
+    };
+
+    window.resumeReading = function () {
+        var p = pos();
+        if (!p) return;
+        var sel = document.getElementById('surah-select');
+        if (!sel) return;
+        sel.value = p.s;
+        loadSurah();
+        setTimeout(function () {
+            var el = document.querySelector('#quran-display .ayah[data-ayah="' + p.a + '"]');
+            if (el) {
+                el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                el.classList.add('ayah-last');
+            }
+        }, 700);
+    };
+
+    window.resetKhatmah = function () {
+        if (!confirm('تبدأ ختمة جديدة؟ سيُمسح تقدم القراءة المحفوظ.')) return;
+        try { localStorage.removeItem(KEY); localStorage.removeItem(POS); } catch (e) {}
+        render();
+    };
+
+    window.renderKhatmah = render;
+
+    var io = null;
+    if ('IntersectionObserver' in window) {
+        io = new IntersectionObserver(function (entries) {
+            var sel = document.getElementById('surah-select');
+            var s = sel ? Number(sel.value) : 0;
+            if (!s) return;
+            entries.forEach(function (en) {
+                if (!en.isIntersecting) return;
+                var a = Number(en.target.getAttribute('data-ayah'));
+                if (a) window.markRead(s, a);
+            });
+        }, { root: document.getElementById('quran-display'), threshold: 0.6 });
+    }
+    window.observeAyahs = function () {
+        if (!io) return;
+        var box = document.getElementById('quran-display');
+        if (!box) return;
+        Array.prototype.forEach.call(box.querySelectorAll('.ayah'), function (el) { io.observe(el); });
+    };
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
+    else render();
+})();
+</script>
 </body>
 </html>
